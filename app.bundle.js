@@ -541,9 +541,11 @@ const I18N = {
     titleCalendar: 'Shifts',
     titleCouple: 'Shared Days',
     titleSync: 'Export & App',
+    titleSettings: 'Settings',
     navCal: 'Shifts',
     navCouple: 'Shared',
     navSync: 'Export',
+    navSettings: 'Settings',
     weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
     monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -605,17 +607,39 @@ const I18N = {
       'Share 1 link — works on iOS & Android, no login',
       'Free .ics export for Apple Calendar widgets'
     ],
-    onb1Next: 'Set up in 30 seconds',
+    onb1Next: 'Set up in 20 seconds',
     onb2Title: 'What’s your shift rotation?',
-    onb2Sub: 'You can fine-tune exact shift hours anytime.',
-    onb2Next: 'Next: Partner’s schedule',
-    onb3Title: 'And your partner’s schedule?',
-    onb3Sub: 'We’ll instantly find your real shared days off.',
-    onb3Done: 'Open my calendar',
+    onb2Sub: 'Pick the pattern closest to your schedule.',
+    onb2Note: 'You can fine-tune exact shift hours anytime in Settings.',
+    onb2Next: 'Next: Today’s shift',
+    onb3Title: 'Which shift is TODAY?',
+    onb3Sub: (todayStr) => `Tap your cycle day for today (${todayStr}) — the whole calendar aligns automatically.`,
+    onb3WeekTitle: 'Which days do you work?',
+    onb3WeekSub: 'Tap your usual working days of the week.',
+    onb3PreviewLbl: 'Preview: your next 7 days',
+    onb3Next: 'Next: Partner',
+    onb4Title: 'And your partner’s schedule?',
+    onb4Sub: 'Pick their pattern — or send a link so they fill it in.',
+    onb4SendTitle: 'Don’t know — I’ll send a link',
+    onb4SendSub: 'Partner enters their shifts on their phone',
+    onb4SendCardTitle: 'Your link is ready to share',
+    onb4SendCardSub: 'Partner taps it, picks their rotation in 10 seconds, and sees both schedules.',
+    onb4Done: 'Open my calendar',
+    onb4DoneCopy: 'Open & copy link for partner',
     onbAhaTitle: (n) => `${n} real shared windows in 30 days`,
     onbAhaSub: (traps) => traps > 0
       ? `${traps} post-night sleep traps already filtered out`
       : 'Post-night sleep buffer applied automatically',
+    groupSchedules: 'Schedules',
+    groupAppearance: 'Appearance & Language',
+    groupApp: 'App',
+    prefTheme: 'Theme',
+    themeDark: '🌙 Dark',
+    themeLight: '☀️ Light',
+    prefLang: 'Language',
+    prefEvenings: 'Show 9–5 evenings',
+    prefEveningsSub: 'Include shared evenings after work',
+    settingsGoCal: 'Calendar',
     setupSheetTitle: 'Schedule Setup',
     setupMe: 'My Schedule',
     setupPartner: 'Partner',
@@ -661,9 +685,11 @@ const I18N = {
     titleCalendar: 'График',
     titleCouple: 'Общие окна',
     titleSync: 'Экспорт',
+    titleSettings: 'Настройки',
     navCal: 'График',
     navCouple: 'Общие',
     navSync: 'Экспорт',
+    navSettings: 'Настройки',
     weekdays: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
     months: ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
     monthsShort: ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],
@@ -725,17 +751,39 @@ const I18N = {
       '1 ссылка партнёру — iOS и Android, без логина',
       'Бесплатный экспорт в Apple Календарь (.ics)'
     ],
-    onb1Next: 'Настроить за 30 секунд',
+    onb1Next: 'Настроить за 20 секунд',
     onb2Title: 'Какой у тебя график смен?',
-    onb2Sub: 'Точные часы смен можно подправить в любой момент.',
-    onb2Next: 'Дальше: график партнёра',
-    onb3Title: 'А как работает партнёр?',
-    onb3Sub: 'Сразу посчитаем реальные общие выходные.',
-    onb3Done: 'Открыть мой график',
+    onb2Sub: 'Выбери подходящий шаблон — это 1 нажатие.',
+    onb2Note: 'Точные часы смен и свой цикл всегда можно подправить в Настройках.',
+    onb2Next: 'Дальше: какая смена сегодня',
+    onb3Title: 'Какой день цикла СЕГОДНЯ?',
+    onb3Sub: (todayStr) => `Отметь сегодняшнюю смену (${todayStr}) — весь календарь выстроится сам.`,
+    onb3WeekTitle: 'В какие дни ты работаешь?',
+    onb3WeekSub: 'Отметь свои рабочие дни недели.',
+    onb3PreviewLbl: 'Вот твои ближайшие 7 дней',
+    onb3Next: 'Дальше: партнёр',
+    onb4Title: 'А как работает партнёр?',
+    onb4Sub: 'Выбери график или просто отправь свою ссылку — партнёр заполнит сам.',
+    onb4SendTitle: 'Не знаю — скину ссылку партнёру',
+    onb4SendSub: 'Сам выставит свои смены на телефоне за 10 секунд',
+    onb4SendCardTitle: 'Ссылка готова к отправке',
+    onb4SendCardSub: 'Партнёр откроет её, нажмёт свой график — и вы сразу увидите общие выходные.',
+    onb4Done: 'Открыть мой график',
+    onb4DoneCopy: 'Открыть и скопировать ссылку',
     onbAhaTitle: (n) => `Найдено ${n} реальных окон за 30 дней`,
     onbAhaSub: (traps) => traps > 0
       ? `Учли ${traps} ловушки с отсыпом после ночной`
       : 'Отсып после ночной учтён автоматически',
+    groupSchedules: 'Графики смен',
+    groupAppearance: 'Оформление и язык',
+    groupApp: 'Приложение',
+    prefTheme: 'Тема приложения',
+    themeDark: '🌙 Тёмная',
+    themeLight: '☀️ Светлая',
+    prefLang: 'Язык интерфейса',
+    prefEvenings: 'Показывать вечера 5/2',
+    prefEveningsSub: 'Отмечать свободные вечера после работы',
+    settingsGoCal: 'В календарь',
     setupSheetTitle: 'Настройка графиков',
     setupMe: 'Мой график',
     setupPartner: 'Партнёр',
@@ -1072,22 +1120,23 @@ const LiquidGlassEngine = (() => {
     const bar = $('liquidTabBar');
     const pill = $('togglePartnerOverlay');
     const sheet = $('editSheet');
+    const onbHero = $('onbHeroGlass');
     const isLight = state.theme === 'light';
 
-    const barW = Math.max(220, Math.ceil(bar?.offsetWidth || 360));
+    const barW = Math.max(240, Math.ceil(bar?.offsetWidth || 360));
     const barH = Math.max(52, Math.ceil(bar?.offsetHeight || 64));
-    const pillW = Math.max(64, Math.ceil(pill?.offsetWidth || 86));
+    const pillW = Math.max(64, Math.ceil(pill?.offsetWidth || 92));
     const pillH = Math.max(30, Math.ceil(pill?.offsetHeight || 36));
     const sheetW = Math.max(260, Math.ceil(sheet?.offsetWidth || 370));
+    const onbHeroW = Math.max(260, Math.ceil(onbHero?.offsetWidth || sheetW - 14));
+    const onbHeroH = Math.max(120, Math.ceil(onbHero?.offsetHeight || 136));
 
     defs.innerHTML = [
       buildFilterMarkup({ id: 'lg-tabbar', w: barW, h: barH, radius: Math.floor(barH / 2), bezel: 24, thickness: 36, ior: 2.1, blur: isLight ? 2.2 : 1.4, chroma: 0.08, specOpacity: isLight ? 0.78 : 0.58, specSat: 4.5 }),
       buildFilterMarkup({ id: 'lg-pill', w: pillW, h: pillH, radius: Math.floor(pillH / 2), bezel: 11, thickness: 18, ior: 1.75, blur: 1.0, chroma: 0.05, specOpacity: isLight ? 0.7 : 0.5, specSat: 3.4 }),
       buildFilterMarkup({ id: 'lg-circle', w: 36, h: 36, radius: 18, bezel: 10, thickness: 18, ior: 1.8, blur: 0.9, chroma: 0.05, specOpacity: isLight ? 0.7 : 0.5, specSat: 3.4 }),
       buildFilterMarkup({ id: 'lg-sheet', w: sheetW, h: 320, radius: 34, bezel: 24, thickness: 28, ior: 1.7, blur: 2.2, chroma: 0.05, specOpacity: isLight ? 0.65 : 0.45, specSat: 3.0 }),
-      buildFilterMarkup({ id: 'lg-onb-hero', w: Math.max(280, sheetW - 14), h: 136, radius: 26, bezel: 20, thickness: 26, ior: 1.85, blur: 1.6, chroma: 0.05, specOpacity: isLight ? 0.65 : 0.55, specSat: 3.4 }),
-      buildFilterMarkup({ id: 'lg-seg-thumb', w: 88, h: 30, radius: 15, bezel: 9, thickness: 16, ior: 1.8, blur: 0.8, chroma: 0.05, specOpacity: 0.65, specSat: 3.2 }),
-      buildFilterMarkup({ id: 'lg-seg-thumb-2', w: 174, h: 32, radius: 16, bezel: 10, thickness: 18, ior: 1.8, blur: 0.8, chroma: 0.05, specOpacity: 0.65, specSat: 3.2 }),
+      buildFilterMarkup({ id: 'lg-onb-hero', w: onbHeroW, h: onbHeroH, radius: 26, bezel: 20, thickness: 26, ior: 1.85, blur: 1.6, chroma: 0.05, specOpacity: isLight ? 0.65 : 0.55, specSat: 3.4 }),
       buildFilterMarkup({ id: 'lg-toast', w: 260, h: 40, radius: 20, bezel: 13, thickness: 20, ior: 1.85, blur: 1.2, chroma: 0.06, specOpacity: isLight ? 0.75 : 0.55, specSat: 3.6 })
     ].join('');
   }
@@ -1127,7 +1176,7 @@ function isMatchedCategory(cat) {
 // =========================================================================
 // Tab Navigation + Interactive Liquid Glass Scrubbing
 // =========================================================================
-const TAB_ORDER = ['calendar', 'couple', 'sync'];
+const TAB_ORDER = ['calendar', 'couple', 'sync', 'settings'];
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1179,7 +1228,7 @@ function setActiveTab(tabName, animateDir = true) {
   }
 }
 
-// Interactive finger scrub across the 3 Liquid Glass tabs
+// Interactive finger scrub across the 4 Liquid Glass tabs
 (() => {
   const bar = $('liquidTabBar');
   const lens = $('tabLens');
@@ -1200,10 +1249,10 @@ function setActiveTab(tabName, animateDir = true) {
     lens.classList.add('scrubbing');
     const rect = bar.getBoundingClientRect();
     const usable = rect.width - 8;
-    const slotW = usable / 3;
+    const slotW = usable / TAB_ORDER.length;
     const x = Math.max(0, Math.min(usable - slotW, e.clientX - rect.left - 4 - slotW / 2));
     lens.style.transform = `translateX(${(x / slotW) * 100}%)`;
-    const idx = Math.max(0, Math.min(2, Math.round(x / slotW)));
+    const idx = Math.max(0, Math.min(TAB_ORDER.length - 1, Math.round(x / slotW)));
     if (TAB_ORDER[idx] !== state.tab) {
       state.tab = TAB_ORDER[idx];
       document.querySelectorAll('.tab-view').forEach((v) => v.classList.remove('active'));
@@ -1239,9 +1288,10 @@ function openSheet(id) {
   sh.setAttribute('aria-hidden', 'false');
 }
 
-function openSetupSheet(initialTab = 'me') {
+function openSettings(initialTab = 'me') {
+  closeAllSheets();
   setSetupTab(initialTab);
-  openSheet('setupSheet');
+  setActiveTab('settings');
 }
 
 function setSetupTab(tab) {
@@ -1253,20 +1303,6 @@ function setSetupTab(tab) {
   });
   $('setupPaneMe').classList.toggle('active', state.setupTab === 'me');
   $('setupPanePartner').classList.toggle('active', state.setupTab === 'partner');
-  const body = $('setupScrollBody');
-  if (body) body.scrollTop = 0;
-  updateSetupFooter();
-}
-
-function updateSetupFooter() {
-  const t = I18N[state.lang];
-  if (state.setupTab === 'me') {
-    $('btnSetupSecondary').textContent = t.done;
-    $('btnSetupPrimary').textContent = t.setupNextPartner;
-  } else {
-    $('btnSetupSecondary').textContent = t.setupShareBtn;
-    $('btnSetupPrimary').textContent = t.setupFinishBtn;
-  }
 }
 
 function closeAllSheets() {
@@ -1318,16 +1354,18 @@ function attachSheetDrag(sheetEl) {
   sheetEl.addEventListener('pointercancel', endDrag);
 }
 
-['editSheet', 'setupSheet', 'proSheet'].forEach((id) => attachSheetDrag($(id)));
+['editSheet', 'proSheet'].forEach((id) => attachSheetDrag($(id)));
 
 // =========================================================================
-// 3-Step Visual Onboarding (Liquid Glass + Live Aha! Calculation)
+// 4-Step Effortless First-Start Setup (Visual, Airy, 1 Tap Per Screen)
 // =========================================================================
 const ONB_DONE_KEY = 'bothoff_mvp_onb_done_v1';
 let onbStep = 1;
+let onbPartnerMode = 'preset'; // 'preset' | 'send_link'
 
 function renderOnboarding() {
   const t = I18N[state.lang];
+  $('onbLangBtn').textContent = state.lang === 'en' ? 'RU' : 'EN';
   $('onbHeroFree').textContent = t.onb1HeroFree;
   $('onbHeroNight').textContent = t.onb1HeroNight;
 
@@ -1351,13 +1389,15 @@ function renderOnboarding() {
   ).join('');
   $('onb1Next').textContent = t.onb1Next;
 
+  // Step 2: Pick Your Shift Rotation
   $('onb2Title').textContent = t.onb2Title;
   $('onb2Sub').textContent = t.onb2Sub;
+  $('onb2Note').textContent = t.onb2Note;
   $('onb2Next').textContent = t.onb2Next;
 
   const myChoices = state.lang === 'ru'
-    ? ['two_two_dn', 'duty_1_3', 'three_three_dn', 'four_on_four_off']
-    : ['pitman_night', 'four_on_four_off', 'nurse_3x12_night', 'two_two_dn'];
+    ? ['two_two_dn', 'two_two_day', 'duty_1_3', 'three_three_dn', 'office_5_2']
+    : ['pitman_night', 'four_on_four_off', 'nurse_3x12_night', 'two_two_dn', 'office_5_2'];
 
   const colorMap = { day: 'var(--day)', night: 'var(--night)', duty24: 'var(--duty24)', office: 'var(--office)', off: 'var(--surface-3)' };
   const barsFor = (id) => {
@@ -1378,52 +1418,161 @@ function renderOnboarding() {
   $('onb2Options').querySelectorAll('[data-onb-me]').forEach((b) => {
     b.onclick = () => {
       state.me.preset = b.dataset.onbMe;
+      if (state.me.preset === 'nurse_3x12_night') state.me.workDays = [0, 1, 2];
+      else if (state.me.preset === 'office_5_2') state.me.workDays = [0, 1, 2, 3, 4];
       onScheduleChanged();
       renderOnboarding();
     };
   });
 
-  $('onb3Title').textContent = t.onb3Title;
-  $('onb3Sub').textContent = t.onb3Sub;
-  $('onb3Done').textContent = t.onb3Done;
+  // Step 3: Which shift is TODAY? + Recovery + Live 7-day preview
+  const mePresetObj = PRESETS[state.me.preset] || PRESETS.two_two_dn;
+  const isWeeklyMe = mePresetObj.kind === 'weekly';
+  const todayStr = formatReadableDate(todayISO, state.lang);
+
+  $('onb3Title').textContent = isWeeklyMe ? t.onb3WeekTitle : t.onb3Title;
+  $('onb3Sub').textContent = isWeeklyMe ? t.onb3WeekSub : t.onb3Sub(todayStr);
+  $('onb3PreviewLbl').textContent = t.onb3PreviewLbl;
+  $('onb3Next').textContent = t.onb3Next;
+
+  if (isWeeklyMe) {
+    $('onb3CycleGrid').style.display = 'none';
+    $('onb3WeekWrap').style.display = '';
+    const defaultDays = state.me.preset === 'nurse_3x12_night' ? [0, 1, 2] : [0, 1, 2, 3, 4];
+    const activeDays = Array.isArray(state.me.workDays) ? state.me.workDays : defaultDays;
+    $('onb3WeekChips').innerHTML = t.weekdays.map((wd, idx) =>
+      `<button type="button" class="wday-btn ${activeDays.includes(idx) ? 'on' : ''}" data-onb-wd="${idx}">${wd}</button>`
+    ).join('');
+    $('onb3WeekChips').querySelectorAll('[data-onb-wd]').forEach((b) => {
+      b.onclick = () => {
+        const wd = Number(b.dataset.onbWd);
+        const next = new Set(activeDays);
+        if (next.has(wd)) next.delete(wd); else next.add(wd);
+        state.me.workDays = Array.from(next).sort((a, b2) => a - b2);
+        onScheduleChanged();
+        renderOnboarding();
+      };
+    });
+  } else {
+    $('onb3CycleGrid').style.display = '';
+    $('onb3WeekWrap').style.display = 'none';
+    const cycle = getCycleArray(state.me) || [];
+    const curIdx = getCycleIndexForDate(state.me, todayDate);
+    $('onb3CycleGrid').innerHTML = cycle.map((code, idx) => `
+      <button type="button" class="onb-cday-card ${idx === curIdx ? 'active' : ''}" data-onb-cidx="${idx}">
+        <span class="onb-cday-day tabular">${state.lang === 'ru' ? `День ${idx + 1}` : `Day ${idx + 1}`}</span>
+        <span class="shift-pill shift-${code}">${t.shiftsShort[code]}</span>
+      </button>
+    `).join('');
+    $('onb3CycleGrid').querySelectorAll('[data-onb-cidx]').forEach((b) => {
+      b.onclick = () => {
+        state.me.startDate = startDateForCycleIndex(Number(b.dataset.onbCidx), todayDate);
+        onScheduleChanged();
+        renderOnboarding();
+      };
+    });
+  }
+
+  // Recovery picker on Step 3 (only if user has nights/24h)
+  const meCodes = new Set(state.me.preset === 'custom' ? state.me.customCycle : (mePresetObj.cycle || mePresetObj.week || []));
+  const meHasNights = meCodes.has('night') || meCodes.has('duty24');
+  $('onb3RecBox').style.display = meHasNights ? '' : 'none';
+  if (meHasNights) {
+    const recOpts = [0, 6, 8, 10];
+    const val = Number(state.me.recoveryHours ?? 8);
+    const rIdx = Math.max(0, recOpts.indexOf(val));
+    $('onb3RecTitle').textContent = t.recoveryTitle;
+    $('onb3RecVal').textContent = `${val} ${t.hUnit}`;
+    $('onb3RecThumb').style.transform = `translateX(${rIdx * 100}%)`;
+    $('onb3RecSeg').querySelectorAll('button').forEach((b) => {
+      const rv = Number(b.dataset.rec);
+      b.textContent = `${rv} ${t.hUnit}`;
+      b.classList.toggle('active', rv === val);
+    });
+  }
+
+  // Live 7-day preview on Step 3
+  const p7 = [];
+  for (let i = 0; i < 7; i++) {
+    const dt = addDays(todayDate, i);
+    const code = getShiftForDate(state.me, dt);
+    p7.push(`
+      <div class="p7-cell ${i === 0 ? 'is-today' : ''}">
+        <span class="p7-wd">${t.weekdays[weekdayMon(dt)]}</span>
+        <span class="p7-d tabular">${dt.getUTCDate()}</span>
+        <span class="shift-pill shift-${code}">${t.shiftsPill[code]}</span>
+      </div>
+    `);
+  }
+  $('onb3Preview7').innerHTML = p7.join('');
+
+  // Step 4: Partner Schedule OR Send Self-Fill Link + Live Aha!
+  $('onb4Title').textContent = t.onb4Title;
+  $('onb4Sub').textContent = t.onb4Sub;
 
   const partnerChoices = state.lang === 'ru'
     ? ['office_5_2', 'two_two_dn', 'duty_1_3']
     : ['office_5_2', 'pitman_day', 'four_on_four_off'];
 
-  $('onb3Options').innerHTML = partnerChoices.map((id) => `
-    <button type="button" class="onb-opt ${state.partner.preset === id ? 'selected' : ''}" data-onb-p="${id}">
+  $('onb4Options').innerHTML = partnerChoices.map((id) => `
+    <button type="button" class="onb-opt ${onbPartnerMode === 'preset' && state.partner.preset === id ? 'selected' : ''}" data-onb-p="${id}">
       <div class="onb-opt-text">
         <strong>${escapeHtml(PRESETS[id].label[state.lang])}</strong>
         <span>${escapeHtml(PRESETS[id].short[state.lang])}</span>
       </div>
       ${barsFor(id)}
     </button>
-  `).join('');
+  `).join('') + `
+    <button type="button" class="onb-opt accent-opt ${onbPartnerMode === 'send_link' ? 'selected' : ''}" data-onb-p="send_link">
+      <div class="onb-opt-text">
+        <strong>${escapeHtml(t.onb4SendTitle)}</strong>
+        <span>${escapeHtml(t.onb4SendSub)}</span>
+      </div>
+      <span style="font-size:18px; flex-shrink:0;">🔗</span>
+    </button>
+  `;
 
-  $('onb3Options').querySelectorAll('[data-onb-p]').forEach((b) => {
+  $('onb4Options').querySelectorAll('[data-onb-p]').forEach((b) => {
     b.onclick = () => {
-      state.partner.preset = b.dataset.onbP;
+      if (b.dataset.onbP === 'send_link') {
+        onbPartnerMode = 'send_link';
+        state.partnerPending = true;
+      } else {
+        onbPartnerMode = 'preset';
+        state.partnerPending = false;
+        state.partner.preset = b.dataset.onbP;
+      }
       onScheduleChanged();
       renderOnboarding();
     };
   });
 
-  // Live Aha! calculation right inside Step 3
-  const range30 = computeCoupleRange(state.me, state.partner, todayDate, 30);
-  const realCount = range30.filter((d) => d.category === 'full' || d.category === 'after_recovery').length;
-  const trapsCount = range30.filter((d) => d.trappedByRecovery).length;
-  $('onbAhaCard').innerHTML = `
-    <div class="aha-num tabular">${realCount}</div>
-    <div class="aha-copy">
-      <strong>${escapeHtml(t.onbAhaTitle(realCount))}</strong>
-      <span>${escapeHtml(t.onbAhaSub(trapsCount))}</span>
-    </div>
-  `;
+  if (onbPartnerMode === 'send_link') {
+    $('onbAhaCard').innerHTML = `
+      <div class="aha-num">🔗</div>
+      <div class="aha-copy">
+        <strong>${escapeHtml(t.onb4SendCardTitle)}</strong>
+        <span>${escapeHtml(t.onb4SendCardSub)}</span>
+      </div>
+    `;
+    $('onb4Done').textContent = t.onb4DoneCopy;
+  } else {
+    const range30 = computeCoupleRange(state.me, state.partner, todayDate, 30);
+    const realCount = range30.filter((d) => d.category === 'full' || d.category === 'after_recovery').length;
+    const trapsCount = range30.filter((d) => d.trappedByRecovery).length;
+    $('onbAhaCard').innerHTML = `
+      <div class="aha-num tabular">${realCount}</div>
+      <div class="aha-copy">
+        <strong>${escapeHtml(t.onbAhaTitle(realCount))}</strong>
+        <span>${escapeHtml(t.onbAhaSub(trapsCount))}</span>
+      </div>
+    `;
+    $('onb4Done').textContent = t.onb4Done;
+  }
 }
 
 function setOnbStep(step, dir = 1) {
-  onbStep = Math.max(1, Math.min(3, step));
+  onbStep = Math.max(1, Math.min(4, step));
   $('onbBackBtn').style.visibility = onbStep > 1 ? 'visible' : 'hidden';
   document.querySelectorAll('#onbProgress .onb-bar').forEach((bar, i) => {
     bar.classList.toggle('done', i < onbStep);
@@ -1442,6 +1591,7 @@ function setOnbStep(step, dir = 1) {
 }
 
 function openOnboarding() {
+  onbPartnerMode = state.partnerPending ? 'send_link' : 'preset';
   const ov = $('onbOverlay');
   ov.classList.add('open');
   ov.setAttribute('aria-hidden', 'false');
@@ -1470,21 +1620,21 @@ function renderStaticCopy() {
   $('titleCalendar').textContent = t.titleCalendar;
   $('titleCouple').textContent = t.titleCouple;
   $('titleSync').textContent = t.titleSync;
+  $('titleSettings').textContent = t.titleSettings;
   $('navCal').textContent = t.navCal;
   $('navCouple').textContent = t.navCouple;
   $('navSync').textContent = t.navSync;
+  $('navSettings').textContent = t.navSettings;
 
   $('lblPartnerChip').textContent = state.partner.name || t.defaultPartner;
   $('togglePartnerOverlay').classList.toggle('active', state.showPartnerOverlay);
-
-  $('btnLangToggle').textContent = state.lang === 'en' ? 'RU' : 'EN';
-  $('btnThemeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙';
 
   $('lblShareMain').textContent = t.shareMain;
   $('lblRecoveryTitle').textContent = t.recoveryTitle;
   $('lblWindowsTitle').textContent = t.windowsTitle;
   $('lblEveningsToggle').textContent = t.eveningsToggle;
   $('chkEvenings').checked = state.includeEvenings;
+  $('chkEveningsSettings').checked = state.includeEvenings;
 
   $('lblIcsCardTitle').textContent = t.icsCardTitle;
   $('lblIcsCardDesc').textContent = t.icsCardDesc;
@@ -1498,7 +1648,30 @@ function renderStaticCopy() {
   $('lblPrivacyFoot').textContent = t.privacyFoot;
   $('btnReplayOnb').textContent = t.replayOnb;
 
-  $('setupSheetTitle').textContent = t.setupSheetTitle;
+  // Settings Tab labels & Appearance / Language segmented controls
+  $('lblGroupSchedules').textContent = t.groupSchedules;
+  $('lblGroupAppearance').textContent = t.groupAppearance;
+  $('lblGroupApp').textContent = t.groupApp;
+  $('lblPrefTheme').textContent = t.prefTheme;
+  $('btnThemeDark').textContent = t.themeDark;
+  $('btnThemeLight').textContent = t.themeLight;
+  $('lblPrefLang').textContent = t.prefLang;
+  $('lblPrefEvenings').textContent = t.prefEvenings;
+  $('lblPrefEveningsSub').textContent = t.prefEveningsSub;
+  $('btnSettingsGoCal').textContent = t.settingsGoCal;
+  $('btnSettingsNextPartner').textContent = t.setupNextPartner;
+  $('btnSettingsShare').textContent = t.setupShareBtn;
+  $('btnSettingsShowShared').textContent = t.setupFinishBtn;
+
+  $('themeThumb').style.transform = `translateX(${state.theme === 'light' ? 100 : 0}%)`;
+  $('themeSeg').querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('active', b.dataset.themeVal === state.theme);
+  });
+  $('langThumb').style.transform = `translateX(${state.lang === 'en' ? 100 : 0}%)`;
+  $('langSeg').querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('active', b.dataset.langVal === state.lang);
+  });
+
   $('tabSetupMe').textContent = t.setupMe;
   $('tabSetupPartner').textContent = t.setupPartner;
   $('lblMeName').textContent = t.name;
@@ -1526,7 +1699,6 @@ function renderStaticCopy() {
   $('lblPartnerPreset').textContent = t.partnerRotation;
   $('btnResetOverride').textContent = t.resetOverride;
   $('btnArrivalConfigure').textContent = t.arrivalBtn;
-  updateSetupFooter();
 
   $('proSheetTitle').textContent = t.proTitle;
   $('proSheetDesc').textContent = t.proSheetDesc;
@@ -2074,28 +2246,22 @@ $('togglePartnerOverlay').onclick = () => {
   renderCalendar();
 };
 
-$('btnOpenSetupTop').onclick = () => openSetupSheet('me');
-$('btnQuickSetup').onclick = () => openSetupSheet('me');
-$('btnCoupleSetup').onclick = () => openSetupSheet('partner');
-$('btnArrivalConfigure').onclick = () => openSetupSheet('partner');
+$('btnOpenSetupTop').onclick = () => openSettings('me');
+$('btnQuickSetup').onclick = () => openSettings('me');
+$('btnCoupleSetup').onclick = () => openSettings('partner');
+$('btnArrivalConfigure').onclick = () => openSettings('partner');
 
 $('setupTabSeg').querySelectorAll('button').forEach((b) => {
   b.onclick = () => setSetupTab(b.dataset.setupTab);
 });
 
-$('btnSetupSecondary').onclick = () => {
-  if (state.setupTab === 'me') closeAllSheets();
-  else sharePartnerLink();
+$('btnSettingsGoCal').onclick = () => setActiveTab('calendar');
+$('btnSettingsNextPartner').onclick = () => {
+  setSetupTab('partner');
+  $('appBody').scrollTo({ top: 0, behavior: 'smooth' });
 };
-
-$('btnSetupPrimary').onclick = () => {
-  if (state.setupTab === 'me') {
-    setSetupTab('partner');
-  } else {
-    closeAllSheets();
-    setActiveTab('couple');
-  }
-};
+$('btnSettingsShare').onclick = sharePartnerLink;
+$('btnSettingsShowShared').onclick = () => setActiveTab('couple');
 
 $('btnSendSelfFillLink').onclick = () => {
   state.partnerPending = true;
@@ -2116,6 +2282,46 @@ $('setupPartnerRecSeg').querySelectorAll('button').forEach((b) => {
     onScheduleChanged();
   };
 });
+
+$('onb3RecSeg').querySelectorAll('button').forEach((b) => {
+  b.onclick = () => {
+    state.me.recoveryHours = Number(b.dataset.rec);
+    onScheduleChanged();
+    renderOnboarding();
+  };
+});
+
+function setLanguage(next) {
+  if (next !== 'ru' && next !== 'en') return;
+  const prev = state.lang;
+  if (prev === next) return;
+  if (state.me.name === I18N[prev].defaultMe) state.me.name = I18N[next].defaultMe;
+  if (state.partner.name === I18N[prev].defaultPartner) state.partner.name = I18N[next].defaultPartner;
+  state.lang = next;
+  saveState(false);
+  renderAll();
+  if ($('onbOverlay').classList.contains('open')) renderOnboarding();
+  LiquidGlassEngine.rebuildAll();
+}
+
+function setTheme(next) {
+  if (next !== 'dark' && next !== 'light') return;
+  if (state.theme === next) return;
+  state.theme = next;
+  saveState(false);
+  renderAll();
+  LiquidGlassEngine.rebuildAll();
+}
+
+$('themeSeg').querySelectorAll('button').forEach((b) => {
+  b.onclick = () => setTheme(b.dataset.themeVal);
+});
+
+$('langSeg').querySelectorAll('button').forEach((b) => {
+  b.onclick = () => setLanguage(b.dataset.langVal);
+});
+
+$('onbLangBtn').onclick = () => setLanguage(state.lang === 'en' ? 'ru' : 'en');
 
 $('btnCoupleShareTop').onclick = sharePartnerLink;
 $('btnShareLinkMain').onclick = sharePartnerLink;
@@ -2154,11 +2360,16 @@ $('nextMonthBtn').onclick = () => {
 $('btnReplayOnb').onclick = openOnboarding;
 $('onb1Next').onclick = () => setOnbStep(2, 1);
 $('onb2Next').onclick = () => setOnbStep(3, 1);
+$('onb3Next').onclick = () => setOnbStep(4, 1);
 $('onbBackBtn').onclick = () => setOnbStep(onbStep - 1, -1);
 $('onbSkipBtn').onclick = closeOnboarding;
-$('onb3Done').onclick = () => {
-  trackEvent('onboarding_completed', { mePreset: state.me.preset, partnerPreset: state.partner.preset });
+$('onb4Done').onclick = () => {
+  trackEvent('onboarding_completed', { mePreset: state.me.preset, partnerMode: onbPartnerMode, partnerPreset: state.partner.preset });
   closeOnboarding();
+  if (onbPartnerMode === 'send_link') {
+    state.partnerPending = true;
+    sharePartnerLink();
+  }
 };
 
 $('recoverySeg').querySelectorAll('button').forEach((b) => {
@@ -2168,31 +2379,18 @@ $('recoverySeg').querySelectorAll('button').forEach((b) => {
   };
 });
 
-$('chkEvenings').onchange = (e) => {
-  state.includeEvenings = e.target.checked;
+function setIncludeEvenings(val) {
+  state.includeEvenings = Boolean(val);
+  $('chkEvenings').checked = state.includeEvenings;
+  $('chkEveningsSettings').checked = state.includeEvenings;
   saveState(false);
   renderCalendar();
   renderDayDetail();
   renderCoupleTab();
-};
+}
 
-$('btnLangToggle').onclick = () => {
-  const prev = state.lang;
-  const next = prev === 'en' ? 'ru' : 'en';
-  if (state.me.name === I18N[prev].defaultMe) state.me.name = I18N[next].defaultMe;
-  if (state.partner.name === I18N[prev].defaultPartner) state.partner.name = I18N[next].defaultPartner;
-  state.lang = next;
-  saveState(false);
-  renderAll();
-  LiquidGlassEngine.rebuildAll();
-};
-
-$('btnThemeToggle').onclick = () => {
-  state.theme = state.theme === 'dark' ? 'light' : 'dark';
-  saveState(false);
-  renderAll();
-  LiquidGlassEngine.rebuildAll();
-};
+$('chkEvenings').onchange = (e) => setIncludeEvenings(e.target.checked);
+$('chkEveningsSettings').onchange = (e) => setIncludeEvenings(e.target.checked);
 
 $('btnResetOverride').onclick = () => {
   delete state.me.overrides[state.selectedISO];
@@ -2204,7 +2402,7 @@ $('sheetScrim').onclick = closeAllSheets;
 document.querySelectorAll('[data-close-sheet]').forEach((b) => { b.onclick = closeAllSheets; });
 
 $('meName').oninput = (e) => { state.me.name = e.target.value; onScheduleChanged(); };
-$('partnerName').oninput = (e) => { state.partner.name = e.target.value; state.partnerPending = false; onScheduleChanged(); };
+$('partnerName').oninput = (e) => { state.partner.name = e.target.value; state.partnerPending = false; onScheduleChanged(); LiquidGlassEngine.rebuildAll(); };
 $('meStart').onchange = (e) => { if (e.target.value) { state.me.startDate = e.target.value; onScheduleChanged(); } };
 $('partnerStart').onchange = (e) => { if (e.target.value) { state.partner.startDate = e.target.value; state.partnerPending = false; onScheduleChanged(); } };
 $('mePreset').onchange = (e) => {

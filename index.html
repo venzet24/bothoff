@@ -96,7 +96,7 @@
           </button>
         </section>
 
-        <!-- TAB 2: COUPLE SYNC (TOGETHER) -->
+        <!-- TAB 2: SHARED WINDOWS -->
         <section class="tab-view" id="view-couple">
           <div class="screen-header">
             <h2 class="screen-title" id="titleCouple">Shared Days</h2>
@@ -155,14 +155,10 @@
           <div class="window-list" id="sharedWindowsList"></div>
         </section>
 
-        <!-- TAB 3: SYNC, CALENDAR EXPORT (.ICS) & PRO WAITLIST -->
+        <!-- TAB 3: EXPORT (.ICS) & PRO WAITLIST -->
         <section class="tab-view" id="view-sync">
           <div class="screen-header">
             <h2 class="screen-title" id="titleSync">Export &amp; App</h2>
-            <div class="header-actions">
-              <button class="icon-pill" id="btnLangToggle" type="button">RU</button>
-              <button class="icon-circle" id="btnThemeToggle" type="button" aria-label="Toggle theme">☀️</button>
-            </div>
           </div>
 
           <!-- Free .ics Export (works with native Apple Calendar Lock Screen widgets!) -->
@@ -198,68 +194,24 @@
             </button>
           </div>
 
-          <p class="privacy-foot" id="lblPrivacyFoot">Private — schedules stay in your browser &amp; share link.</p>
-          <button class="secondary-btn" id="btnReplayOnb" type="button" style="margin-top:6px;">Replay quick setup</button>
-
           <!-- Founder Funnel Debug Box (?stats=1) -->
           <div class="stats-box" id="statsBox"></div>
         </section>
-      </div>
 
-      <!-- Floating iOS 26 Snell's Law Liquid Glass Tab Bar (3 Real Tabs!) -->
-      <nav class="tab-bar" id="liquidTabBar" aria-label="App Navigation">
-        <div class="tab-lens" id="tabLens" aria-hidden="true"></div>
-        <button class="tab-btn active" data-tab="calendar" data-idx="0" type="button">
-          <span class="tab-icon-wrap">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          </span>
-          <span id="navCal">Shifts</span>
-        </button>
-        <button class="tab-btn" data-tab="couple" data-idx="1" type="button">
-          <span class="tab-icon-wrap">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span class="tab-badge tabular" id="navCoupleBadge">4</span>
-          </span>
-          <span id="navCouple">Shared</span>
-        </button>
-        <button class="tab-btn" data-tab="sync" data-idx="2" type="button">
-          <span class="tab-icon-wrap">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-          </span>
-          <span id="navSync">Export</span>
-        </button>
-      </nav>
-
-      <!-- Liquid Glass Floating Bottom Sheets -->
-      <div class="sheet-scrim" id="sheetScrim"></div>
-
-      <!-- Sheet 1: 1-Tap Day Shift Override -->
-      <div class="sheet" id="editSheet" role="dialog" aria-modal="true" aria-hidden="true">
-        <div class="sheet-grabber"></div>
-        <div class="sheet-head">
-          <h3 id="editSheetTitle">Swap Shift</h3>
-          <button class="sheet-close" data-close-sheet type="button" aria-label="Close">✕</button>
-        </div>
-        <div class="shift-picker" id="shiftPicker"></div>
-        <button class="secondary-btn" id="btnResetOverride" type="button">Reset to rotation</button>
-      </div>
-
-      <!-- Sheet 2: Spacious Full Two-Tab Schedule Settings Studio (Me | Partner) -->
-      <div class="sheet sheet-tall" id="setupSheet" role="dialog" aria-modal="true" aria-hidden="true">
-        <div class="sheet-fixed-top">
-          <div class="sheet-grabber"></div>
-          <div class="sheet-head" style="margin-bottom:10px;">
-            <h3 id="setupSheetTitle">Schedules</h3>
-            <button class="sheet-close" data-close-sheet type="button" aria-label="Close">✕</button>
+        <!-- TAB 4: SETTINGS (SCHEDULES, APPEARANCE, LANGUAGE & QUICK SETUP) -->
+        <section class="tab-view" id="view-settings">
+          <div class="screen-header">
+            <h2 class="screen-title" id="titleSettings">Settings</h2>
           </div>
-          <div class="ios-seg two-col" id="setupTabSeg" role="tablist">
+
+          <!-- Group 1: User & Partner Schedules -->
+          <div class="settings-group-label" id="lblGroupSchedules">Schedules</div>
+          <div class="ios-seg two-col" id="setupTabSeg" role="tablist" style="margin-bottom:10px;">
             <div class="ios-seg-thumb" id="setupTabThumb"></div>
             <button type="button" role="tab" data-setup-tab="me" class="active" id="tabSetupMe">My Schedule</button>
             <button type="button" role="tab" data-setup-tab="partner" id="tabSetupPartner">Partner</button>
           </div>
-        </div>
 
-        <div class="sheet-scroll-body" id="setupScrollBody">
           <!-- PANE 1: MY SCHEDULE -->
           <div class="setup-pane active" id="setupPaneMe">
             <div class="sheet-section">
@@ -280,7 +232,7 @@
                 <!-- Visual "Which day of cycle is TODAY?" picker for cycle presets -->
                 <div class="cycle-today-wrap" id="meCycleTodayWrap">
                   <div class="cycle-today-head">
-                    <span id="lblMeTodayPick">Which day is TODAY?</span>
+                    <span id="lblMeTodayPick">Which cycle day is TODAY?</span>
                     <span class="tabular" id="meTodayDateTag"></span>
                   </div>
                   <div class="cycle-today-strip" id="meCycleTodayStrip"></div>
@@ -324,16 +276,21 @@
               <div class="preview-7-label" id="lblMePreview7">Preview: your next 7 days</div>
               <div class="preview-7-grid" id="mePreview7"></div>
             </div>
+
+            <div class="settings-cta-row">
+              <button class="secondary-btn" id="btnSettingsGoCal" type="button">Calendar</button>
+              <button class="primary-btn" id="btnSettingsNextPartner" type="button">Next: Partner ›</button>
+            </div>
           </div>
 
           <!-- PANE 2: PARTNER SCHEDULE -->
           <div class="setup-pane" id="setupPanePartner">
             <!-- Send-to-Partner Self-Fill Card -->
             <div class="self-fill-card">
-              <p id="lblSelfFillDesc">Don't know your partner's exact shifts? Send your link — they'll set up their own schedule on their phone.</p>
+              <p id="lblSelfFillDesc">Don't know your partner's exact shifts? Send your link — they'll enter theirs on their phone.</p>
               <button class="primary-btn" id="btnSendSelfFillLink" type="button">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                <span id="lblSendSelfFillBtn">Send link so partner fills theirs</span>
+                <span id="lblSendSelfFillBtn">Send link (partner fills theirs)</span>
               </button>
             </div>
 
@@ -354,7 +311,7 @@
 
                 <div class="cycle-today-wrap" id="partnerCycleTodayWrap">
                   <div class="cycle-today-head">
-                    <span id="lblPartnerTodayPick">Which day is TODAY?</span>
+                    <span id="lblPartnerTodayPick">Which cycle day is TODAY?</span>
                     <span class="tabular" id="partnerTodayDateTag"></span>
                   </div>
                   <div class="cycle-today-strip" id="partnerCycleTodayStrip"></div>
@@ -395,16 +352,95 @@
               <div class="preview-7-label" id="lblPartnerPreview7">Preview: partner's next 7 days</div>
               <div class="preview-7-grid" id="partnerPreview7"></div>
             </div>
-          </div>
-        </div>
 
-        <div class="sheet-fixed-foot" id="setupFooter">
-          <button class="secondary-btn" id="btnSetupSecondary" type="button">Done</button>
-          <button class="primary-btn" id="btnSetupPrimary" type="button">Next: Partner ›</button>
-        </div>
+            <div class="settings-cta-row">
+              <button class="secondary-btn" id="btnSettingsShare" type="button">Share link</button>
+              <button class="primary-btn" id="btnSettingsShowShared" type="button">Show shared windows</button>
+            </div>
+          </div>
+
+          <!-- Group 2: Appearance, Language & Display -->
+          <div class="settings-group-label" id="lblGroupAppearance">Appearance &amp; Language</div>
+          <div class="pref-card">
+            <div class="pref-block">
+              <span class="pref-label" id="lblPrefTheme">Theme</span>
+              <div class="ios-seg two-col" id="themeSeg" role="group">
+                <div class="ios-seg-thumb" id="themeThumb"></div>
+                <button type="button" data-theme-val="dark" id="btnThemeDark">🌙 Dark</button>
+                <button type="button" data-theme-val="light" id="btnThemeLight">☀️ Light</button>
+              </div>
+            </div>
+
+            <div class="pref-block">
+              <span class="pref-label" id="lblPrefLang">Language</span>
+              <div class="ios-seg two-col" id="langSeg" role="group">
+                <div class="ios-seg-thumb" id="langThumb"></div>
+                <button type="button" data-lang-val="ru" id="btnLangRu">Русский</button>
+                <button type="button" data-lang-val="en" id="btnLangEn">English</button>
+              </div>
+            </div>
+
+            <label class="pref-toggle-row" for="chkEveningsSettings">
+              <div class="pref-toggle-copy">
+                <strong id="lblPrefEvenings">Show 9–5 evenings</strong>
+                <span id="lblPrefEveningsSub">Include shared evenings after work</span>
+              </div>
+              <input type="checkbox" class="ios-switch" id="chkEveningsSettings" />
+            </label>
+          </div>
+
+          <!-- Group 3: Quick Setup & Privacy -->
+          <div class="settings-group-label" id="lblGroupApp">App</div>
+          <button class="secondary-btn" id="btnReplayOnb" type="button">Replay quick setup</button>
+          <p class="privacy-foot" id="lblPrivacyFoot">Private — schedules stay in your browser &amp; share link.</p>
+        </section>
       </div>
 
-      <!-- Sheet 3: Pro Early Access Waitlist -->
+      <!-- Floating iOS 26 Snell's Law Liquid Glass Tab Bar (4 Real Tabs!) -->
+      <nav class="tab-bar" id="liquidTabBar" aria-label="App Navigation">
+        <div class="tab-lens" id="tabLens" aria-hidden="true"></div>
+        <button class="tab-btn active" data-tab="calendar" data-idx="0" type="button">
+          <span class="tab-icon-wrap">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          <span id="navCal">Shifts</span>
+        </button>
+        <button class="tab-btn" data-tab="couple" data-idx="1" type="button">
+          <span class="tab-icon-wrap">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="tab-badge tabular" id="navCoupleBadge">4</span>
+          </span>
+          <span id="navCouple">Shared</span>
+        </button>
+        <button class="tab-btn" data-tab="sync" data-idx="2" type="button">
+          <span class="tab-icon-wrap">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </span>
+          <span id="navSync">Export</span>
+        </button>
+        <button class="tab-btn" data-tab="settings" data-idx="3" type="button">
+          <span class="tab-icon-wrap">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span id="navSettings">Settings</span>
+        </button>
+      </nav>
+
+      <!-- Liquid Glass Floating Bottom Sheets -->
+      <div class="sheet-scrim" id="sheetScrim"></div>
+
+      <!-- Sheet 1: 1-Tap Day Shift Override -->
+      <div class="sheet" id="editSheet" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-head">
+          <h3 id="editSheetTitle">Swap Shift</h3>
+          <button class="sheet-close" data-close-sheet type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="shift-picker" id="shiftPicker"></div>
+        <button class="secondary-btn" id="btnResetOverride" type="button">Reset to rotation</button>
+      </div>
+
+      <!-- Sheet 2: Pro Early Access Waitlist -->
       <div class="sheet" id="proSheet" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="sheet-grabber"></div>
         <div class="sheet-head">
@@ -429,7 +465,7 @@
         <p class="recovery-desc" id="waitlistDoneMsg" style="display:none; margin-top:10px; color:var(--free-text); font-weight:700;"></p>
       </div>
 
-      <!-- 3-Step Liquid Glass Onboarding Overlay (skipped when opened from Partner link) -->
+      <!-- 4-Step Effortless First-Start User Setup (skipped when opened from Partner link) -->
       <div class="onb-overlay" id="onbOverlay" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="onb-topbar">
           <button class="icon-circle" id="onbBackBtn" type="button" aria-label="Back" style="visibility:hidden">
@@ -439,48 +475,94 @@
             <div class="onb-bar done"><div class="onb-bar-fill"></div></div>
             <div class="onb-bar"><div class="onb-bar-fill"></div></div>
             <div class="onb-bar"><div class="onb-bar-fill"></div></div>
+            <div class="onb-bar"><div class="onb-bar-fill"></div></div>
           </div>
-          <button class="icon-circle" id="onbSkipBtn" type="button" aria-label="Skip">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
+          <div class="onb-topbar-right">
+            <button class="icon-pill onb-lang-btn" id="onbLangBtn" type="button">EN</button>
+            <button class="icon-circle" id="onbSkipBtn" type="button" aria-label="Skip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="onb-content">
           <!-- Step 1: Welcome & Liquid Glass Preview -->
           <div class="onb-step active" id="onb-step-1">
-            <div class="onb-hero-glass">
-              <div class="onb-hero-row">
-                <span class="onb-hero-pill aqua" id="onbHeroFree"></span>
-                <span class="onb-hero-pill night tabular" id="onbHeroNight"></span>
+            <div class="onb-scroll">
+              <div class="onb-hero-glass" id="onbHeroGlass">
+                <div class="onb-hero-row">
+                  <span class="onb-hero-pill aqua" id="onbHeroFree"></span>
+                  <span class="onb-hero-pill night tabular" id="onbHeroNight"></span>
+                </div>
+                <div class="onb-hero-strip" id="onbHeroStrip"></div>
               </div>
-              <div class="onb-hero-strip" id="onbHeroStrip"></div>
+              <h2 class="onb-title" id="onb1Title"></h2>
+              <p class="onb-sub" id="onb1Sub"></p>
+              <div class="onb-bullets" id="onb1Bullets"></div>
             </div>
-            <h2 class="onb-title" id="onb1Title"></h2>
-            <p class="onb-sub" id="onb1Sub"></p>
-            <div class="onb-bullets" id="onb1Bullets"></div>
             <div class="onb-footer">
               <button class="primary-btn" id="onb1Next" type="button"></button>
             </div>
           </div>
 
-          <!-- Step 2: Pick Your Shift Rotation -->
+          <!-- Step 2: Pick Your Shift Rotation (1 tap!) -->
           <div class="onb-step" id="onb-step-2">
-            <h2 class="onb-title" id="onb2Title"></h2>
-            <p class="onb-sub" id="onb2Sub"></p>
-            <div class="onb-options" id="onb2Options"></div>
+            <div class="onb-scroll">
+              <h2 class="onb-title" id="onb2Title"></h2>
+              <p class="onb-sub" id="onb2Sub"></p>
+              <div class="onb-options" id="onb2Options"></div>
+              <p class="onb-hint-note" id="onb2Note"></p>
+            </div>
             <div class="onb-footer">
               <button class="primary-btn" id="onb2Next" type="button"></button>
             </div>
           </div>
 
-          <!-- Step 3: Pick Partner's Schedule + Live Aha! Counter -->
+          <!-- Step 3: Which shift is TODAY? + Recovery (Super Light & Visual!) -->
           <div class="onb-step" id="onb-step-3">
-            <h2 class="onb-title" id="onb3Title"></h2>
-            <p class="onb-sub" id="onb3Sub"></p>
-            <div class="onb-options" id="onb3Options" style="margin-bottom:0"></div>
-            <div class="aha-card" id="onbAhaCard"></div>
+            <div class="onb-scroll">
+              <h2 class="onb-title" id="onb3Title"></h2>
+              <p class="onb-sub" id="onb3Sub"></p>
+
+              <div id="onb3CycleGrid" class="onb-cycle-grid"></div>
+              <div id="onb3WeekWrap" style="display:none; margin-bottom:14px;">
+                <div class="week-chips" id="onb3WeekChips"></div>
+              </div>
+
+              <div class="onb-rec-card" id="onb3RecBox">
+                <div class="recovery-head" style="margin-bottom:6px;">
+                  <span id="onb3RecTitle">Post-night sleep buffer</span>
+                  <span class="tabular" id="onb3RecVal">8 h</span>
+                </div>
+                <div class="ios-seg" id="onb3RecSeg" role="group">
+                  <div class="ios-seg-thumb" id="onb3RecThumb"></div>
+                  <button type="button" data-rec="0">0 h</button>
+                  <button type="button" data-rec="6">6 h</button>
+                  <button type="button" data-rec="8" class="active">8 h</button>
+                  <button type="button" data-rec="10">10 h</button>
+                </div>
+              </div>
+
+              <div class="preview-7-box" style="margin-bottom:0;">
+                <div class="preview-7-label" id="onb3PreviewLbl">Your next 7 days</div>
+                <div class="preview-7-grid" id="onb3Preview7"></div>
+              </div>
+            </div>
             <div class="onb-footer">
-              <button class="primary-btn" id="onb3Done" type="button"></button>
+              <button class="primary-btn" id="onb3Next" type="button"></button>
+            </div>
+          </div>
+
+          <!-- Step 4: Partner's Schedule OR Send Self-Fill Link + Live Aha! -->
+          <div class="onb-step" id="onb-step-4">
+            <div class="onb-scroll">
+              <h2 class="onb-title" id="onb4Title"></h2>
+              <p class="onb-sub" id="onb4Sub"></p>
+              <div class="onb-options" id="onb4Options" style="margin-bottom:0;"></div>
+              <div class="aha-card" id="onbAhaCard"></div>
+            </div>
+            <div class="onb-footer">
+              <button class="primary-btn" id="onb4Done" type="button"></button>
             </div>
           </div>
         </div>
