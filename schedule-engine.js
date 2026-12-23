@@ -118,9 +118,33 @@ export function weekdayMon(date) {
   return (w + 6) % 7;
 }
 
+export const DEFAULT_WORK_DAYS = [0, 1, 2, 3, 4]; // Mon..Fri
+
+export function getCycleArray(person) {
+  const preset = PRESETS[person.preset] || PRESETS.two_two_dn;
+  if (preset.kind === 'weekly') return null;
+  return (person.preset === 'custom' && Array.isArray(person.customCycle) && person.customCycle.length > 0)
+    ? person.customCycle
+    : preset.cycle;
+}
+
+/** Return 0-based index in the repeating cycle for `date` (or -1 for weekly presets). */
+export function getCycleIndexForDate(person, date) {
+  const cycle = getCycleArray(person);
+  if (!cycle) return -1;
+  const anchor = parseDateISO(person.startDate || formatDateISO(date));
+  const delta = diffDays(date, anchor);
+  return ((delta % cycle.length) + cycle.length) % cycle.length;
+}
+
+/** Compute the exact Cycle Day 1 ISO date so that `date` lands on 0-based `targetIdx`. */
+export function startDateForCycleIndex(targetIdx, date) {
+  return formatDateISO(addDays(date, -Math.max(0, targetIdx)));
+}
+
 /**
  * Resolve the shift code for a single person on a given UTC Date.
- * Person config: { preset, startDate, customCycle?, overrides? }
+ * Person config: { preset, startDate, customCycle?, workDays?, overrides? }
  */
 export function getShiftForDate(person, date) {
   const iso = formatDateISO(date);
@@ -129,14 +153,17 @@ export function getShiftForDate(person, date) {
   }
   const preset = PRESETS[person.preset] || PRESETS.two_two_dn;
   if (preset.kind === 'weekly') {
-    return preset.week[weekdayMon(date)];
+    const wd = weekdayMon(date);
+    if (person.preset === 'office_5_2' && Array.isArray(person.workDays)) {
+      return person.workDays.includes(wd) ? 'office' : 'off';
+    }
+    if (person.preset === 'nurse_3x12_night' && Array.isArray(person.workDays)) {
+      return person.workDays.includes(wd) ? 'night' : 'off';
+    }
+    return preset.week[wd];
   }
-  const cycle = (person.preset === 'custom' && Array.isArray(person.customCycle) && person.customCycle.length > 0)
-    ? person.customCycle
-    : preset.cycle;
-  const anchor = parseDateISO(person.startDate || formatDateISO(date));
-  const delta = diffDays(date, anchor);
-  const idx = ((delta % cycle.length) + cycle.length) % cycle.length;
+  const cycle = getCycleArray(person);
+  const idx = getCycleIndexForDate(person, date);
   return cycle[idx];
 }
 
@@ -319,12 +346,14 @@ export function encodeStateToHash(state) {
   const compact = {
     v: 1,
     l: state.lang === 'ru' ? 'ru' : 'en',
+    pp: state.partnerPending ? 1 : undefined,
     m: {
       n: (state.me.name || '').slice(0, 24),
       p: state.me.preset,
       s: state.me.startDate,
       r: Number(state.me.recoveryHours ?? 8),
       h: compactHours(state.me.hours),
+      w: Array.isArray(state.me.workDays) ? state.me.workDays : undefined,
       c: state.me.preset === 'custom' ? state.me.customCycle : undefined,
       o: state.me.overrides && Object.keys(state.me.overrides).length ? state.me.overrides : undefined
     },
@@ -334,6 +363,7 @@ export function encodeStateToHash(state) {
       s: state.partner.startDate,
       r: Number(state.partner.recoveryHours ?? 8),
       h: compactHours(state.partner.hours),
+      w: Array.isArray(state.partner.workDays) ? state.partner.workDays : undefined,
       c: state.partner.preset === 'custom' ? state.partner.customCycle : undefined,
       o: state.partner.overrides && Object.keys(state.partner.overrides).length ? state.partner.overrides : undefined
     }
@@ -367,12 +397,14 @@ export function decodeStateFromHash(hashStr) {
     if (!parsed || !parsed.m || !parsed.p) return null;
     return {
       lang: parsed.l === 'ru' ? 'ru' : 'en',
+      partnerPending: Boolean(parsed.pp),
       me: {
         name: parsed.m.n || '',
         preset: PRESETS[parsed.m.p] ? parsed.m.p : 'two_two_dn',
         startDate: parsed.m.s,
         recoveryHours: Number.isFinite(parsed.m.r) ? parsed.m.r : 8,
         hours: { ...DEFAULT_HOURS, ...(parsed.m.h || {}) },
+        workDays: Array.isArray(parsed.m.w) ? parsed.m.w : undefined,
         customCycle: Array.isArray(parsed.m.c) ? parsed.m.c : ['day','night','off','off'],
         overrides: parsed.m.o && typeof parsed.m.o === 'object' ? parsed.m.o : {}
       },
@@ -382,6 +414,7 @@ export function decodeStateFromHash(hashStr) {
         startDate: parsed.p.s,
         recoveryHours: Number.isFinite(parsed.p.r) ? parsed.p.r : 8,
         hours: { ...DEFAULT_HOURS, ...(parsed.p.h || {}) },
+        workDays: Array.isArray(parsed.p.w) ? parsed.p.w : undefined,
         customCycle: Array.isArray(parsed.p.c) ? parsed.p.c : ['office','office','office','office','office','off','off'],
         overrides: parsed.p.o && typeof parsed.p.o === 'object' ? parsed.p.o : {}
       }

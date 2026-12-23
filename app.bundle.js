@@ -1,6 +1,8 @@
-// Auto-bundled for file:// and https:// compatibility
+// Auto-generated classic bundle for file:// & HTTPS compatibility
 (() => {
-'use strict';
+"use strict";
+
+// === schedule-engine.js ===
 /**
  * BothOff Web MVP — Core Schedule, Overnight Recovery, Couple Intersection,
  * URL-Hash Serialization, and RFC 5545 (.ics) Calendar Export Engine.
@@ -121,9 +123,33 @@ function weekdayMon(date) {
   return (w + 6) % 7;
 }
 
+const DEFAULT_WORK_DAYS = [0, 1, 2, 3, 4]; // Mon..Fri
+
+function getCycleArray(person) {
+  const preset = PRESETS[person.preset] || PRESETS.two_two_dn;
+  if (preset.kind === 'weekly') return null;
+  return (person.preset === 'custom' && Array.isArray(person.customCycle) && person.customCycle.length > 0)
+    ? person.customCycle
+    : preset.cycle;
+}
+
+/** Return 0-based index in the repeating cycle for `date` (or -1 for weekly presets). */
+function getCycleIndexForDate(person, date) {
+  const cycle = getCycleArray(person);
+  if (!cycle) return -1;
+  const anchor = parseDateISO(person.startDate || formatDateISO(date));
+  const delta = diffDays(date, anchor);
+  return ((delta % cycle.length) + cycle.length) % cycle.length;
+}
+
+/** Compute the exact Cycle Day 1 ISO date so that `date` lands on 0-based `targetIdx`. */
+function startDateForCycleIndex(targetIdx, date) {
+  return formatDateISO(addDays(date, -Math.max(0, targetIdx)));
+}
+
 /**
  * Resolve the shift code for a single person on a given UTC Date.
- * Person config: { preset, startDate, customCycle?, overrides? }
+ * Person config: { preset, startDate, customCycle?, workDays?, overrides? }
  */
 function getShiftForDate(person, date) {
   const iso = formatDateISO(date);
@@ -132,14 +158,17 @@ function getShiftForDate(person, date) {
   }
   const preset = PRESETS[person.preset] || PRESETS.two_two_dn;
   if (preset.kind === 'weekly') {
-    return preset.week[weekdayMon(date)];
+    const wd = weekdayMon(date);
+    if (person.preset === 'office_5_2' && Array.isArray(person.workDays)) {
+      return person.workDays.includes(wd) ? 'office' : 'off';
+    }
+    if (person.preset === 'nurse_3x12_night' && Array.isArray(person.workDays)) {
+      return person.workDays.includes(wd) ? 'night' : 'off';
+    }
+    return preset.week[wd];
   }
-  const cycle = (person.preset === 'custom' && Array.isArray(person.customCycle) && person.customCycle.length > 0)
-    ? person.customCycle
-    : preset.cycle;
-  const anchor = parseDateISO(person.startDate || formatDateISO(date));
-  const delta = diffDays(date, anchor);
-  const idx = ((delta % cycle.length) + cycle.length) % cycle.length;
+  const cycle = getCycleArray(person);
+  const idx = getCycleIndexForDate(person, date);
   return cycle[idx];
 }
 
@@ -322,12 +351,14 @@ function encodeStateToHash(state) {
   const compact = {
     v: 1,
     l: state.lang === 'ru' ? 'ru' : 'en',
+    pp: state.partnerPending ? 1 : undefined,
     m: {
       n: (state.me.name || '').slice(0, 24),
       p: state.me.preset,
       s: state.me.startDate,
       r: Number(state.me.recoveryHours ?? 8),
       h: compactHours(state.me.hours),
+      w: Array.isArray(state.me.workDays) ? state.me.workDays : undefined,
       c: state.me.preset === 'custom' ? state.me.customCycle : undefined,
       o: state.me.overrides && Object.keys(state.me.overrides).length ? state.me.overrides : undefined
     },
@@ -337,6 +368,7 @@ function encodeStateToHash(state) {
       s: state.partner.startDate,
       r: Number(state.partner.recoveryHours ?? 8),
       h: compactHours(state.partner.hours),
+      w: Array.isArray(state.partner.workDays) ? state.partner.workDays : undefined,
       c: state.partner.preset === 'custom' ? state.partner.customCycle : undefined,
       o: state.partner.overrides && Object.keys(state.partner.overrides).length ? state.partner.overrides : undefined
     }
@@ -370,12 +402,14 @@ function decodeStateFromHash(hashStr) {
     if (!parsed || !parsed.m || !parsed.p) return null;
     return {
       lang: parsed.l === 'ru' ? 'ru' : 'en',
+      partnerPending: Boolean(parsed.pp),
       me: {
         name: parsed.m.n || '',
         preset: PRESETS[parsed.m.p] ? parsed.m.p : 'two_two_dn',
         startDate: parsed.m.s,
         recoveryHours: Number.isFinite(parsed.m.r) ? parsed.m.r : 8,
         hours: { ...DEFAULT_HOURS, ...(parsed.m.h || {}) },
+        workDays: Array.isArray(parsed.m.w) ? parsed.m.w : undefined,
         customCycle: Array.isArray(parsed.m.c) ? parsed.m.c : ['day','night','off','off'],
         overrides: parsed.m.o && typeof parsed.m.o === 'object' ? parsed.m.o : {}
       },
@@ -385,6 +419,7 @@ function decodeStateFromHash(hashStr) {
         startDate: parsed.p.s,
         recoveryHours: Number.isFinite(parsed.p.r) ? parsed.p.r : 8,
         hours: { ...DEFAULT_HOURS, ...(parsed.p.h || {}) },
+        workDays: Array.isArray(parsed.p.w) ? parsed.p.w : undefined,
         customCycle: Array.isArray(parsed.p.c) ? parsed.p.c : ['office','office','office','office','office','off','off'],
         overrides: parsed.p.o && typeof parsed.p.o === 'object' ? parsed.p.o : {}
       }
@@ -493,6 +528,8 @@ function generateICS({ me, partner, fromDate, numDays = 90, mode = 'shifts', lan
   return lines.join('\r\n');
 }
 
+
+// === app.js ===
 const ANALYTICS_WEBHOOK_URL = '';
 const FUNNEL_KEY = 'bothoff_mvp_funnel_v1';
 const WAITLIST_KEY = 'bothoff_mvp_waitlist_v1';
@@ -579,11 +616,24 @@ const I18N = {
     onbAhaSub: (traps) => traps > 0
       ? `${traps} post-night sleep traps already filtered out`
       : 'Post-night sleep buffer applied automatically',
-    setupSheetTitle: 'Configure Schedules',
-    setupMe: 'Your Schedule',
-    setupPartner: "Partner's Schedule",
-    name: 'Name',
-    cycleDay1: 'Cycle Day 1',
+    setupSheetTitle: 'Schedule Setup',
+    setupMe: 'My Schedule',
+    setupPartner: 'Partner',
+    name: 'Your name',
+    partnerNameLabel: "Partner's name",
+    cycleDay1: 'Or Cycle Day 1 date',
+    todayPick: 'Which cycle day is TODAY?',
+    weekDaysLabel: 'Working days of week',
+    preview7Me: 'Preview: your next 7 days',
+    preview7Partner: "Preview: partner's next 7 days",
+    selfFillDesc: "Don't know your partner's exact shifts? Send your link — they'll enter theirs on their phone.",
+    selfFillBtn: 'Send link (partner fills theirs)',
+    setupNextPartner: 'Next: Partner ›',
+    setupShareBtn: 'Share link',
+    setupFinishBtn: 'Show shared windows',
+    partnerRecLabel: 'Partner post-night sleep',
+    arrivalBtn: 'Set up my schedule',
+    arrivalPendingText: (from) => `<strong>${escapeHtml(from)}</strong> shared their schedule — add yours below to see when you're both free.`,
     shiftRotation: 'Shift rotation',
     partnerRotation: "Partner's schedule",
     done: 'Done',
@@ -601,6 +651,8 @@ const I18N = {
     defaultMe: 'Alex',
     defaultPartner: 'Sam',
     shareMsg: (me, nextStr, url) => `${me} shared a shift schedule.${nextStr ? ` Next shared free window: ${nextStr}.` : ''} See when we're actually both free (post-night sleep included): ${url}`,
+    sharePendingMsg: (me, url) => `${me} shared their shift schedule. Open the link and add yours to see when we're actually both free (post-night sleep included): ${url}`,
+    selfFillPartnerHint: (from) => `Enter your schedule below — then tap "Share link" to send the synced calendar back to ${from}.`,
     inviteMsg: (dateStr, winStr, isRec) => `${dateStr} — we're both free ${winStr}${isRec ? ' (after my night-shift sleep)' : ''}. Want to plan something?`,
     hUnit: 'h'
   },
@@ -685,10 +737,23 @@ const I18N = {
       ? `Учли ${traps} ловушки с отсыпом после ночной`
       : 'Отсып после ночной учтён автоматически',
     setupSheetTitle: 'Настройка графиков',
-    setupMe: 'Твой график',
-    setupPartner: 'График партнёра',
-    name: 'Имя',
-    cycleDay1: '1-й день цикла',
+    setupMe: 'Мой график',
+    setupPartner: 'Партнёр',
+    name: 'Как тебя зовут',
+    partnerNameLabel: 'Имя партнёра',
+    cycleDay1: 'Или дата 1-го дня цикла',
+    todayPick: 'Какой день цикла СЕГОДНЯ?',
+    weekDaysLabel: 'Рабочие дни недели',
+    preview7Me: 'Превью: твои ближайшие 7 дней',
+    preview7Partner: 'Превью: 7 дней партнёра',
+    selfFillDesc: 'Не знаешь точный график партнёра? Отправь ссылку — он сам выставит свои смены на телефоне.',
+    selfFillBtn: 'Отправить ссылку (заполнит сам)',
+    setupNextPartner: 'Дальше: Партнёр ›',
+    setupShareBtn: 'Поделиться',
+    setupFinishBtn: 'Готово · Показать окна',
+    partnerRecLabel: 'Отсып партнёра после ночной',
+    arrivalBtn: 'Настроить мой график',
+    arrivalPendingText: (from) => `<strong>${escapeHtml(from)}</strong> поделился графиком — настрой свой, чтобы увидеть общие выходные.`,
     shiftRotation: 'График смен',
     partnerRotation: 'График партнёра',
     done: 'Готово',
@@ -706,6 +771,8 @@ const I18N = {
     defaultMe: 'Макс',
     defaultPartner: 'Анна',
     shareMsg: (me, nextStr, url) => `${me} поделился графиком смен.${nextStr ? ` Ближайшее общее окно: ${nextStr}.` : ''} Смотри, когда мы реально свободны (с учётом отсыпа): ${url}`,
+    sharePendingMsg: (me, url) => `${me} поделился своим графиком смен. Открой ссылку и выставь свой график — сразу увидим наши реальные общие выходные: ${url}`,
+    selfFillPartnerHint: (from) => `Выстави свой график ниже — потом нажми «Поделиться», чтобы отправить готовую ссылку обратно (${from}).`,
     inviteMsg: (dateStr, winStr, isRec) => `${dateStr} — мы оба свободны ${winStr}${isRec ? ' (после моего отсыпа)' : ''}. Пойдём куда-нибудь?`,
     hUnit: 'ч'
   }
@@ -743,12 +810,15 @@ function createDefaultState(lang) {
     viewMonth: todayDate.getUTCMonth(),
     selectedISO: todayISO,
     openedFromPartner: false,
+    partnerPending: false,
+    setupTab: 'me',
     me: {
       name: t.defaultMe,
       preset: lang === 'ru' ? 'two_two_dn' : 'pitman_night',
       startDate: formatDateISO(addDays(todayDate, -1)),
       recoveryHours: 8,
       hours: { ...DEFAULT_HOURS },
+      workDays: [...DEFAULT_WORK_DAYS],
       customCycle: ['day', 'night', 'off', 'off'],
       overrides: {}
     },
@@ -758,6 +828,7 @@ function createDefaultState(lang) {
       startDate: todayISO,
       recoveryHours: 8,
       hours: { ...DEFAULT_HOURS },
+      workDays: [...DEFAULT_WORK_DAYS],
       customCycle: ['office', 'office', 'office', 'office', 'office', 'off', 'off'],
       overrides: {}
     }
@@ -773,6 +844,7 @@ function loadInitialState() {
     base.me = { ...base.me, ...fromHash.me };
     base.partner = { ...base.partner, ...fromHash.partner };
     base.openedFromPartner = true;
+    base.partnerPending = Boolean(fromHash.partnerPending);
     return base;
   }
   try {
@@ -1015,6 +1087,7 @@ const LiquidGlassEngine = (() => {
       buildFilterMarkup({ id: 'lg-sheet', w: sheetW, h: 320, radius: 34, bezel: 24, thickness: 28, ior: 1.7, blur: 2.2, chroma: 0.05, specOpacity: isLight ? 0.65 : 0.45, specSat: 3.0 }),
       buildFilterMarkup({ id: 'lg-onb-hero', w: Math.max(280, sheetW - 14), h: 136, radius: 26, bezel: 20, thickness: 26, ior: 1.85, blur: 1.6, chroma: 0.05, specOpacity: isLight ? 0.65 : 0.55, specSat: 3.4 }),
       buildFilterMarkup({ id: 'lg-seg-thumb', w: 88, h: 30, radius: 15, bezel: 9, thickness: 16, ior: 1.8, blur: 0.8, chroma: 0.05, specOpacity: 0.65, specSat: 3.2 }),
+      buildFilterMarkup({ id: 'lg-seg-thumb-2', w: 174, h: 32, radius: 16, bezel: 10, thickness: 18, ior: 1.8, blur: 0.8, chroma: 0.05, specOpacity: 0.65, specSat: 3.2 }),
       buildFilterMarkup({ id: 'lg-toast', w: 260, h: 40, radius: 20, bezel: 13, thickness: 20, ior: 1.85, blur: 1.2, chroma: 0.06, specOpacity: isLight ? 0.75 : 0.55, specSat: 3.6 })
     ].join('');
   }
@@ -1166,6 +1239,36 @@ function openSheet(id) {
   sh.setAttribute('aria-hidden', 'false');
 }
 
+function openSetupSheet(initialTab = 'me') {
+  setSetupTab(initialTab);
+  openSheet('setupSheet');
+}
+
+function setSetupTab(tab) {
+  state.setupTab = tab === 'partner' ? 'partner' : 'me';
+  const idx = state.setupTab === 'partner' ? 1 : 0;
+  $('setupTabThumb').style.transform = `translateX(${idx * 100}%)`;
+  $('setupTabSeg').querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('active', b.dataset.setupTab === state.setupTab);
+  });
+  $('setupPaneMe').classList.toggle('active', state.setupTab === 'me');
+  $('setupPanePartner').classList.toggle('active', state.setupTab === 'partner');
+  const body = $('setupScrollBody');
+  if (body) body.scrollTop = 0;
+  updateSetupFooter();
+}
+
+function updateSetupFooter() {
+  const t = I18N[state.lang];
+  if (state.setupTab === 'me') {
+    $('btnSetupSecondary').textContent = t.done;
+    $('btnSetupPrimary').textContent = t.setupNextPartner;
+  } else {
+    $('btnSetupSecondary').textContent = t.setupShareBtn;
+    $('btnSetupPrimary').textContent = t.setupFinishBtn;
+  }
+}
+
 function closeAllSheets() {
   openSheetId = null;
   $('sheetScrim').classList.remove('open');
@@ -1185,6 +1288,7 @@ function attachSheetDrag(sheetEl) {
 
   sheetEl.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button, input, select, label')) return;
+    if (sheetEl.classList.contains('sheet-tall') && !e.target.closest('.sheet-fixed-top')) return;
     if (sheetEl.scrollTop > 0) return;
     dragging = true;
     startY = e.clientY;
@@ -1395,16 +1499,34 @@ function renderStaticCopy() {
   $('btnReplayOnb').textContent = t.replayOnb;
 
   $('setupSheetTitle').textContent = t.setupSheetTitle;
-  $('lblSetupMe').textContent = t.setupMe;
-  $('lblSetupPartner').textContent = t.setupPartner;
+  $('tabSetupMe').textContent = t.setupMe;
+  $('tabSetupPartner').textContent = t.setupPartner;
   $('lblMeName').textContent = t.name;
-  $('lblPartnerName').textContent = t.name;
+  $('lblPartnerName').textContent = t.partnerNameLabel;
   $('lblMeStart').textContent = t.cycleDay1;
   $('lblPartnerStart').textContent = t.cycleDay1;
+  $('lblMeTodayPick').textContent = t.todayPick;
+  $('lblPartnerTodayPick').textContent = t.todayPick;
+  $('lblMeWeekDays').textContent = t.weekDaysLabel;
+  $('lblPartnerWeekDays').textContent = t.weekDaysLabel;
+  $('lblMePreview7').textContent = t.preview7Me;
+  $('lblPartnerPreview7').textContent = t.preview7Partner;
+  const fromNameForHint = state.me.name || t.defaultMe;
+  if (state.openedFromPartner) {
+    $('lblSelfFillDesc').textContent = t.selfFillPartnerHint(fromNameForHint);
+    $('btnSendSelfFillLink').style.display = 'none';
+  } else {
+    $('lblSelfFillDesc').textContent = t.selfFillDesc;
+    $('btnSendSelfFillLink').style.display = '';
+  }
+  $('lblSendSelfFillBtn').textContent = t.selfFillBtn;
+  $('lblSetupMeRec').textContent = t.recoveryTitle;
+  $('lblSetupPartnerRec').textContent = t.partnerRecLabel;
   $('lblMePreset').textContent = t.shiftRotation;
   $('lblPartnerPreset').textContent = t.partnerRotation;
-  $('btnSetupDone').textContent = t.done;
   $('btnResetOverride').textContent = t.resetOverride;
+  $('btnArrivalConfigure').textContent = t.arrivalBtn;
+  updateSetupFooter();
 
   $('proSheetTitle').textContent = t.proTitle;
   $('proSheetDesc').textContent = t.proSheetDesc;
@@ -1413,7 +1535,10 @@ function renderStaticCopy() {
   $('btnWaitlistSubmit').textContent = t.waitlistSubmit;
 
   if (state.openedFromPartner) {
-    $('partnerArrivalText').innerHTML = t.arrivalText(state.me.name || t.defaultMe);
+    const fromName = state.me.name || t.defaultMe;
+    $('partnerArrivalText').innerHTML = state.partnerPending
+      ? t.arrivalPendingText(fromName)
+      : t.arrivalText(fromName);
     $('partnerArrival').classList.add('show');
   }
 }
@@ -1610,7 +1735,8 @@ function renderCoupleTab() {
 
 function renderSetupSheetInputs() {
   const lang = state.lang;
-  const order = ['pitman_night', 'pitman_day', 'four_on_four_off', 'two_two_dn', 'two_two_day', 'three_three_dn', 'duty_1_3', 'nurse_3x12_night', 'office_5_2', 'custom'];
+  const t = I18N[lang];
+  const order = ['two_two_dn', 'two_two_day', 'duty_1_3', 'three_three_dn', 'four_on_four_off', 'pitman_night', 'pitman_day', 'nurse_3x12_night', 'office_5_2', 'custom'];
   const opts = (sel) => order.map((id) => `<option value="${id}" ${id === sel ? 'selected' : ''}>${escapeHtml(PRESETS[id].label[lang])}</option>`).join('');
 
   $('mePreset').innerHTML = opts(state.me.preset);
@@ -1620,53 +1746,98 @@ function renderSetupSheetInputs() {
   $('meStart').value = state.me.startDate;
   $('partnerStart').value = state.partner.startDate;
 
-  $('meStartField').style.display = (PRESETS[state.me.preset]?.kind === 'weekly') ? 'none' : '';
-  $('partnerStartField').style.display = (PRESETS[state.partner.preset]?.kind === 'weekly') ? 'none' : '';
+  const todayTag = formatReadableDate(todayISO, lang);
+  $('meTodayDateTag').textContent = todayTag;
+  $('partnerTodayDateTag').textContent = todayTag;
 
-  ['me', 'partner'].forEach((who) => {
-    const person = state[who];
-    const wrap = $(`${who}CustomBuilder`);
-    if (person.preset !== 'custom') { wrap.classList.remove('show'); return; }
-    wrap.classList.add('show');
-    const t = I18N[lang];
-    $(`${who}CycleChips`).innerHTML = person.customCycle.map((c, idx) =>
-      `<button type="button" class="cycle-chip ${c}" data-rm="${idx}">${idx + 1}. ${t.shiftsShort[c]} ×</button>`
-    ).join('');
-    $(`${who}CycleChips`).querySelectorAll('[data-rm]').forEach((b) => {
-      b.onclick = () => {
-        if (person.customCycle.length <= 2) return;
-        person.customCycle.splice(Number(b.dataset.rm), 1);
-        onScheduleChanged();
-      };
-    });
-    $(`${who}CycleAdd`).innerHTML = ['day', 'night', 'duty24', 'office', 'off'].map((c) =>
-      `<button type="button" class="cycle-add-btn" data-add="${c}">+ ${t.shiftsShort[c]}</button>`
-    ).join('');
-    $(`${who}CycleAdd`).querySelectorAll('[data-add]').forEach((b) => {
-      b.onclick = () => {
-        if (person.customCycle.length >= 28) return;
-        person.customCycle.push(b.dataset.add);
-        onScheduleChanged();
-      };
-    });
-  });
-
-  // Shift Hours Editor for both schedules (only shows relevant shift types!)
+  // 30-minute step hour dropdown options (00:00, 00:30, ..., 23:30)
   const hourOpts = (selected) => {
     let out = '';
-    for (let h = 0; h < 24; h++) {
-      out += `<option value="${h}" ${h === selected ? 'selected' : ''}>${formatHour(h, lang)}</option>`;
+    for (let h = 0; h < 24; h += 0.5) {
+      out += `<option value="${h}" ${Math.abs(h - selected) < 0.01 ? 'selected' : ''}>${formatHour(h, lang)}</option>`;
     }
     return out;
   };
 
   ['me', 'partner'].forEach((who) => {
     const person = state[who];
-    const hrs = resolveHours(person);
-    const t = I18N[lang];
     const presetObj = PRESETS[person.preset] || PRESETS.two_two_dn;
-    const activeCodes = new Set(person.preset === 'custom' ? person.customCycle : (presetObj.cycle || presetObj.week || []));
+    const isWeekly = presetObj.kind === 'weekly';
 
+    // 1. Custom Cycle Builder
+    const wrap = $(`${who}CustomBuilder`);
+    if (person.preset !== 'custom') {
+      wrap.classList.remove('show');
+    } else {
+      wrap.classList.add('show');
+      $(`${who}CycleChips`).innerHTML = person.customCycle.map((c, idx) =>
+        `<button type="button" class="cycle-chip ${c}" data-rm="${idx}">${idx + 1}. ${t.shiftsShort[c]} ×</button>`
+      ).join('');
+      $(`${who}CycleChips`).querySelectorAll('[data-rm]').forEach((b) => {
+        b.onclick = () => {
+          if (person.customCycle.length <= 2) return;
+          person.customCycle.splice(Number(b.dataset.rm), 1);
+          if (who === 'partner') state.partnerPending = false;
+          onScheduleChanged();
+        };
+      });
+      $(`${who}CycleAdd`).innerHTML = ['day', 'night', 'duty24', 'office', 'off'].map((c) =>
+        `<button type="button" class="cycle-add-btn" data-add="${c}">+ ${t.shiftsShort[c]}</button>`
+      ).join('');
+      $(`${who}CycleAdd`).querySelectorAll('[data-add]').forEach((b) => {
+        b.onclick = () => {
+          if (person.customCycle.length >= 28) return;
+          person.customCycle.push(b.dataset.add);
+          if (who === 'partner') state.partnerPending = false;
+          onScheduleChanged();
+        };
+      });
+    }
+
+    // 2. Visual "Which cycle day is TODAY?" strip vs Weekly 7-day chips
+    const cycleWrap = $(`${who}CycleTodayWrap`);
+    const weekWrap = $(`${who}WeekDaysWrap`);
+    if (isWeekly) {
+      cycleWrap.style.display = 'none';
+      weekWrap.style.display = '';
+      const defaultDays = person.preset === 'nurse_3x12_night' ? [0, 1, 2] : [0, 1, 2, 3, 4];
+      const activeDays = Array.isArray(person.workDays) ? person.workDays : defaultDays;
+      $(`${who}WeekChips`).innerHTML = t.weekdays.map((wd, idx) =>
+        `<button type="button" class="wday-btn ${activeDays.includes(idx) ? 'on' : ''}" data-wd="${idx}">${wd}</button>`
+      ).join('');
+      $(`${who}WeekChips`).querySelectorAll('[data-wd]').forEach((b) => {
+        b.onclick = () => {
+          const wd = Number(b.dataset.wd);
+          const next = new Set(activeDays);
+          if (next.has(wd)) next.delete(wd); else next.add(wd);
+          person.workDays = Array.from(next).sort((a, b2) => a - b2);
+          if (who === 'partner') state.partnerPending = false;
+          onScheduleChanged();
+        };
+      });
+    } else {
+      cycleWrap.style.display = '';
+      weekWrap.style.display = 'none';
+      const cycle = getCycleArray(person) || [];
+      const curIdx = getCycleIndexForDate(person, todayDate);
+      $(`${who}CycleTodayStrip`).innerHTML = cycle.map((code, idx) => `
+        <button type="button" class="cday-btn ${idx === curIdx ? 'active' : ''}" data-cidx="${idx}">
+          <span class="cday-num tabular">${idx + 1}</span>
+          <span class="shift-pill shift-${code}">${t.shiftsPill[code]}</span>
+        </button>
+      `).join('');
+      $(`${who}CycleTodayStrip`).querySelectorAll('[data-cidx]').forEach((b) => {
+        b.onclick = () => {
+          person.startDate = startDateForCycleIndex(Number(b.dataset.cidx), todayDate);
+          if (who === 'partner') state.partnerPending = false;
+          onScheduleChanged();
+        };
+      });
+    }
+
+    // 3. Shift Hours Editor (30-min granularity!)
+    const hrs = resolveHours(person);
+    const activeCodes = new Set(person.preset === 'custom' ? person.customCycle : (presetObj.cycle || presetObj.week || []));
     const rows = [];
     if (activeCodes.has('day')) {
       rows.push(`
@@ -1717,9 +1888,49 @@ function renderSetupSheetInputs() {
         const w = sel.dataset.who;
         const hk = sel.dataset.hk;
         state[w].hours = { ...resolveHours(state[w]), [hk]: Number(e.target.value) };
+        if (w === 'partner') state.partnerPending = false;
         onScheduleChanged();
       };
     });
+
+    // 4. Recovery slider inside Settings
+    const hasNights = activeCodes.has('night') || activeCodes.has('duty24');
+    const recBox = $(who === 'me' ? 'meSetupRecBox' : 'partnerSetupRecBox');
+    recBox.style.display = hasNights ? '' : 'none';
+    if (hasNights) {
+      const recOpts = [0, 6, 8, 10];
+      const val = Number(person.recoveryHours ?? 8);
+      const rIdx = Math.max(0, recOpts.indexOf(val));
+      const thumb = $(who === 'me' ? 'setupMeRecThumb' : 'setupPartnerRecThumb');
+      const seg = $(who === 'me' ? 'setupMeRecSeg' : 'setupPartnerRecSeg');
+      const valEl = $(who === 'me' ? 'setupMeRecVal' : 'setupPartnerRecVal');
+      thumb.style.transform = `translateX(${rIdx * 100}%)`;
+      valEl.textContent = `${val} ${t.hUnit}`;
+      seg.querySelectorAll('button').forEach((b) => {
+        const rv = Number(b.dataset.rec);
+        b.textContent = `${rv} ${t.hUnit}`;
+        b.classList.toggle('active', rv === val);
+      });
+      if (who === 'me') {
+        const endH = person.preset === 'duty_1_3' ? hrs.dutyEnd : hrs.nightEnd;
+        $('setupMeRecDesc').textContent = t.recoveryDesc(val, endH);
+      }
+    }
+
+    // 5. Live 7-Day Preview Strip
+    const p7 = [];
+    for (let i = 0; i < 7; i++) {
+      const dt = addDays(todayDate, i);
+      const code = getShiftForDate(person, dt);
+      p7.push(`
+        <div class="p7-cell ${i === 0 ? 'is-today' : ''}">
+          <span class="p7-wd">${t.weekdays[weekdayMon(dt)]}</span>
+          <span class="p7-d tabular">${dt.getUTCDate()}</span>
+          <span class="shift-pill shift-${code}">${t.shiftsPill[code]}</span>
+        </div>
+      `);
+    }
+    $(`${who}Preview7`).innerHTML = p7.join('');
   });
 }
 
@@ -1774,7 +1985,10 @@ async function sharePartnerLink() {
   const url = `${baseHref}#s=${encodeStateToHash(state)}`;
   const next = computeCoupleRange(state.me, state.partner, todayDate, 45).find((d) => isMatchedCategory(d.category));
   const nextStr = next ? `${formatReadableDate(next.dateISO, state.lang)} (${formatWindowStr(next.bestWindow, state.lang)})` : '';
-  const text = t.shareMsg(state.me.name || t.defaultMe, nextStr, url);
+  const meName = state.me.name || t.defaultMe;
+  const text = state.partnerPending
+    ? t.sharePendingMsg(meName, url)
+    : t.shareMsg(meName, nextStr, url);
 
   trackEvent('share_link_clicked', { preset: state.me.preset, lang: state.lang });
 
@@ -1860,9 +2074,48 @@ $('togglePartnerOverlay').onclick = () => {
   renderCalendar();
 };
 
-$('btnOpenSetupTop').onclick = () => openSheet('setupSheet');
-$('btnQuickSetup').onclick = () => openSheet('setupSheet');
-$('btnCoupleSetup').onclick = () => openSheet('setupSheet');
+$('btnOpenSetupTop').onclick = () => openSetupSheet('me');
+$('btnQuickSetup').onclick = () => openSetupSheet('me');
+$('btnCoupleSetup').onclick = () => openSetupSheet('partner');
+$('btnArrivalConfigure').onclick = () => openSetupSheet('partner');
+
+$('setupTabSeg').querySelectorAll('button').forEach((b) => {
+  b.onclick = () => setSetupTab(b.dataset.setupTab);
+});
+
+$('btnSetupSecondary').onclick = () => {
+  if (state.setupTab === 'me') closeAllSheets();
+  else sharePartnerLink();
+};
+
+$('btnSetupPrimary').onclick = () => {
+  if (state.setupTab === 'me') {
+    setSetupTab('partner');
+  } else {
+    closeAllSheets();
+    setActiveTab('couple');
+  }
+};
+
+$('btnSendSelfFillLink').onclick = () => {
+  state.partnerPending = true;
+  sharePartnerLink();
+};
+
+$('setupMeRecSeg').querySelectorAll('button').forEach((b) => {
+  b.onclick = () => {
+    state.me.recoveryHours = Number(b.dataset.rec);
+    onScheduleChanged();
+  };
+});
+
+$('setupPartnerRecSeg').querySelectorAll('button').forEach((b) => {
+  b.onclick = () => {
+    state.partner.recoveryHours = Number(b.dataset.rec);
+    state.partnerPending = false;
+    onScheduleChanged();
+  };
+});
 
 $('btnCoupleShareTop').onclick = sharePartnerLink;
 $('btnShareLinkMain').onclick = sharePartnerLink;
@@ -1951,11 +2204,22 @@ $('sheetScrim').onclick = closeAllSheets;
 document.querySelectorAll('[data-close-sheet]').forEach((b) => { b.onclick = closeAllSheets; });
 
 $('meName').oninput = (e) => { state.me.name = e.target.value; onScheduleChanged(); };
-$('partnerName').oninput = (e) => { state.partner.name = e.target.value; onScheduleChanged(); };
+$('partnerName').oninput = (e) => { state.partner.name = e.target.value; state.partnerPending = false; onScheduleChanged(); };
 $('meStart').onchange = (e) => { if (e.target.value) { state.me.startDate = e.target.value; onScheduleChanged(); } };
-$('partnerStart').onchange = (e) => { if (e.target.value) { state.partner.startDate = e.target.value; onScheduleChanged(); } };
-$('mePreset').onchange = (e) => { state.me.preset = e.target.value; onScheduleChanged(); };
-$('partnerPreset').onchange = (e) => { state.partner.preset = e.target.value; onScheduleChanged(); };
+$('partnerStart').onchange = (e) => { if (e.target.value) { state.partner.startDate = e.target.value; state.partnerPending = false; onScheduleChanged(); } };
+$('mePreset').onchange = (e) => {
+  state.me.preset = e.target.value;
+  if (e.target.value === 'nurse_3x12_night') state.me.workDays = [0, 1, 2];
+  else if (e.target.value === 'office_5_2') state.me.workDays = [0, 1, 2, 3, 4];
+  onScheduleChanged();
+};
+$('partnerPreset').onchange = (e) => {
+  state.partner.preset = e.target.value;
+  state.partnerPending = false;
+  if (e.target.value === 'nurse_3x12_night') state.partner.workDays = [0, 1, 2];
+  else if (e.target.value === 'office_5_2') state.partner.workDays = [0, 1, 2, 3, 4];
+  onScheduleChanged();
+};
 
 $('waitlistForm').onsubmit = (e) => {
   e.preventDefault();

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 
@@ -73,6 +74,7 @@
 }
 
 html[data-theme="light"] {
+  color-scheme: light;
   --stage-bg: #E7E4DC;
   --bg: #F3F1EC;
   --surface-1: rgba(255, 255, 255, 0.90);
@@ -771,7 +773,7 @@ html[data-theme="light"] .pro-icon-wrap .icon-dark { opacity: 0; }
 
 .time-row {
   display: grid;
-  grid-template-columns: 1fr 82px auto 82px;
+  grid-template-columns: 1fr 94px auto 94px;
   align-items: center;
   gap: 6px;
 }
@@ -1445,6 +1447,274 @@ html[data-theme="light"] .pro-icon-wrap .icon-dark { opacity: 0; }
   visibility: visible;
   pointer-events: auto;
   transition: transform 360ms var(--ease-sheet), visibility 0ms linear 0ms;
+}
+
+/* Full-Height Spacious Liquid Glass Settings Sheet */
+.sheet.sheet-tall {
+  top: calc(18px + env(safe-area-inset-top, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px 14px;
+  overflow: hidden;
+}
+
+.sheet-fixed-top {
+  flex-shrink: 0;
+  padding-bottom: 10px;
+}
+
+.sheet-scroll-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+
+.sheet-scroll-body::-webkit-scrollbar {
+  display: none;
+}
+
+.sheet-fixed-foot {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.sheet-fixed-foot .secondary-btn {
+  width: auto;
+  padding: 11px 16px;
+}
+
+/* 2-Tab Segmented Switcher inside Settings */
+.ios-seg.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ios-seg.two-col .ios-seg-thumb {
+  width: calc((100% - 6px) / 2);
+}
+
+.ios-seg.two-col .ios-seg-thumb::after {
+  backdrop-filter: url(#lg-seg-thumb-2) saturate(160%);
+}
+
+/* Visual "Which day of cycle is TODAY?" Strip */
+.cycle-today-wrap {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.cycle-today-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+
+.cycle-today-head span:nth-child(2) {
+  color: var(--free-text);
+}
+
+.cycle-today-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.cycle-today-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.cday-btn {
+  flex: 0 0 auto;
+  min-width: 48px;
+  padding: 7px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 120ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
+}
+
+.cday-btn:active { transform: scale(0.94); }
+
+.cday-btn.active {
+  border-color: var(--accent);
+  background: var(--free-bg);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.cday-num {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+.cday-btn.active .cday-num {
+  color: var(--free-text);
+}
+
+/* 7-Day Weekly Workday Chips (Mon..Sun) */
+.week-chips {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.wday-btn {
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out), border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.wday-btn:active { transform: scale(0.93); }
+
+.wday-btn.on {
+  border-color: var(--accent);
+  background: var(--free-bg);
+  color: var(--free-text);
+}
+
+/* Compact 7-Day Live Preview Strip inside Settings */
+.preview-7-box {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.preview-7-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.preview-7-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.p7-cell {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+}
+
+.p7-cell.is-today {
+  border-color: var(--accent);
+}
+
+.p7-wd {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+.p7-d {
+  font-size: 11.5px;
+  font-weight: 750;
+}
+
+/* Partner Self-Fill Banner inside Partner Settings Tab */
+.self-fill-card {
+  background: var(--free-bg);
+  border: 1px solid var(--free-border);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.self-fill-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--text-primary);
+}
+
+.arrival-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.arrival-btn {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 750;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.setup-pane {
+  display: none;
+}
+
+.setup-pane.active {
+  display: block;
+}
+
+.alt-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.alt-date-row label {
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+.alt-date-row input[type="date"] {
+  width: 146px !important;
+  padding: 6px 9px !important;
+  font-size: 12px !important;
 }
 
 .sheet.dragging {

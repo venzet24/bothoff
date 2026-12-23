@@ -35,7 +35,12 @@
       <div class="app-body" id="appBody">
         <!-- Partner Arrival Strip (only shown when opened via shared #s=... link) -->
         <div class="arrival-strip" id="partnerArrival" role="status">
-          <div id="partnerArrivalText"></div>
+          <div style="min-width:0;">
+            <div id="partnerArrivalText"></div>
+            <div class="arrival-actions">
+              <button class="arrival-btn" id="btnArrivalConfigure" type="button">Configure my schedule</button>
+            </div>
+          </div>
           <button class="arrival-close" id="partnerArrivalClose" type="button" aria-label="Close">✕</button>
         </div>
 
@@ -239,61 +244,164 @@
         <button class="secondary-btn" id="btnResetOverride" type="button">Reset to rotation</button>
       </div>
 
-      <!-- Sheet 2: Schedule Setup (Your Rotation + Partner's Rotation) -->
-      <div class="sheet" id="setupSheet" role="dialog" aria-modal="true" aria-hidden="true">
-        <div class="sheet-grabber"></div>
-        <div class="sheet-head">
-          <h3 id="setupSheetTitle">Schedules</h3>
-          <button class="sheet-close" data-close-sheet type="button" aria-label="Close">✕</button>
-        </div>
-
-        <div class="sheet-section">
-          <div class="sheet-section-head" id="lblSetupMe">Your Schedule</div>
-          <div class="field-row">
-            <div class="field">
-              <label for="meName" id="lblMeName">Name</label>
-              <input id="meName" type="text" maxlength="20" />
-            </div>
-            <div class="field" id="meStartField">
-              <label for="meStart" id="lblMeStart">Cycle Day 1</label>
-              <input id="meStart" type="date" class="tabular" />
-            </div>
+      <!-- Sheet 2: Spacious Full Two-Tab Schedule Settings Studio (Me | Partner) -->
+      <div class="sheet sheet-tall" id="setupSheet" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="sheet-fixed-top">
+          <div class="sheet-grabber"></div>
+          <div class="sheet-head" style="margin-bottom:10px;">
+            <h3 id="setupSheetTitle">Schedules</h3>
+            <button class="sheet-close" data-close-sheet type="button" aria-label="Close">✕</button>
           </div>
-          <div class="field">
-            <label for="mePreset" id="lblMePreset">Shift rotation</label>
-            <select id="mePreset"></select>
-            <div class="custom-builder" id="meCustomBuilder">
-              <div class="cycle-chips" id="meCycleChips"></div>
-              <div class="cycle-add-row" id="meCycleAdd"></div>
-            </div>
-            <div class="time-grid" id="meTimeGrid"></div>
+          <div class="ios-seg two-col" id="setupTabSeg" role="tablist">
+            <div class="ios-seg-thumb" id="setupTabThumb"></div>
+            <button type="button" role="tab" data-setup-tab="me" class="active" id="tabSetupMe">My Schedule</button>
+            <button type="button" role="tab" data-setup-tab="partner" id="tabSetupPartner">Partner</button>
           </div>
         </div>
 
-        <div class="sheet-section">
-          <div class="sheet-section-head" id="lblSetupPartner">Partner's Schedule</div>
-          <div class="field-row">
-            <div class="field">
-              <label for="partnerName" id="lblPartnerName">Name</label>
-              <input id="partnerName" type="text" maxlength="20" />
+        <div class="sheet-scroll-body" id="setupScrollBody">
+          <!-- PANE 1: MY SCHEDULE -->
+          <div class="setup-pane active" id="setupPaneMe">
+            <div class="sheet-section">
+              <div class="field" style="margin-bottom:10px;">
+                <label for="meName" id="lblMeName">Your name</label>
+                <input id="meName" type="text" maxlength="20" />
+              </div>
+
+              <div class="field">
+                <label for="mePreset" id="lblMePreset">Shift rotation</label>
+                <select id="mePreset"></select>
+
+                <div class="custom-builder" id="meCustomBuilder">
+                  <div class="cycle-chips" id="meCycleChips"></div>
+                  <div class="cycle-add-row" id="meCycleAdd"></div>
+                </div>
+
+                <!-- Visual "Which day of cycle is TODAY?" picker for cycle presets -->
+                <div class="cycle-today-wrap" id="meCycleTodayWrap">
+                  <div class="cycle-today-head">
+                    <span id="lblMeTodayPick">Which day is TODAY?</span>
+                    <span class="tabular" id="meTodayDateTag"></span>
+                  </div>
+                  <div class="cycle-today-strip" id="meCycleTodayStrip"></div>
+                  <div class="alt-date-row">
+                    <label for="meStart" id="lblMeStart">Or Cycle Day 1 date</label>
+                    <input id="meStart" type="date" class="tabular" />
+                  </div>
+                </div>
+
+                <!-- 7-Day Weekday toggles for weekly presets (5/2, 3x12) -->
+                <div class="cycle-today-wrap" id="meWeekDaysWrap" style="display:none;">
+                  <div class="cycle-today-head">
+                    <span id="lblMeWeekDays">Working days of week</span>
+                  </div>
+                  <div class="week-chips" id="meWeekChips"></div>
+                </div>
+
+                <!-- Editable shift hours (30-min steps!) -->
+                <div class="time-grid" id="meTimeGrid"></div>
+              </div>
             </div>
-            <div class="field" id="partnerStartField">
-              <label for="partnerStart" id="lblPartnerStart">Cycle Day 1</label>
-              <input id="partnerStart" type="date" class="tabular" />
+
+            <!-- Post-night recovery right inside My Schedule settings -->
+            <div class="sheet-section" id="meSetupRecBox">
+              <div class="recovery-head" style="margin-bottom:6px;">
+                <span id="lblSetupMeRec">Post-night sleep buffer</span>
+                <span class="tabular" id="setupMeRecVal">8 h</span>
+              </div>
+              <p class="recovery-desc" id="setupMeRecDesc" style="margin-bottom:8px;"></p>
+              <div class="ios-seg" id="setupMeRecSeg" role="group">
+                <div class="ios-seg-thumb" id="setupMeRecThumb"></div>
+                <button type="button" data-rec="0">0 h</button>
+                <button type="button" data-rec="6">6 h</button>
+                <button type="button" data-rec="8" class="active">8 h</button>
+                <button type="button" data-rec="10">10 h</button>
+              </div>
+            </div>
+
+            <!-- Live 7-Day Preview -->
+            <div class="preview-7-box">
+              <div class="preview-7-label" id="lblMePreview7">Preview: your next 7 days</div>
+              <div class="preview-7-grid" id="mePreview7"></div>
             </div>
           </div>
-          <div class="field">
-            <label for="partnerPreset" id="lblPartnerPreset">Partner's schedule</label>
-            <select id="partnerPreset"></select>
-            <div class="custom-builder" id="partnerCustomBuilder">
-              <div class="cycle-chips" id="partnerCycleChips"></div>
-              <div class="cycle-add-row" id="partnerCycleAdd"></div>
+
+          <!-- PANE 2: PARTNER SCHEDULE -->
+          <div class="setup-pane" id="setupPanePartner">
+            <!-- Send-to-Partner Self-Fill Card -->
+            <div class="self-fill-card">
+              <p id="lblSelfFillDesc">Don't know your partner's exact shifts? Send your link — they'll set up their own schedule on their phone.</p>
+              <button class="primary-btn" id="btnSendSelfFillLink" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span id="lblSendSelfFillBtn">Send link so partner fills theirs</span>
+              </button>
             </div>
-            <div class="time-grid" id="partnerTimeGrid"></div>
+
+            <div class="sheet-section">
+              <div class="field" style="margin-bottom:10px;">
+                <label for="partnerName" id="lblPartnerName">Partner's name</label>
+                <input id="partnerName" type="text" maxlength="20" />
+              </div>
+
+              <div class="field">
+                <label for="partnerPreset" id="lblPartnerPreset">Partner's schedule</label>
+                <select id="partnerPreset"></select>
+
+                <div class="custom-builder" id="partnerCustomBuilder">
+                  <div class="cycle-chips" id="partnerCycleChips"></div>
+                  <div class="cycle-add-row" id="partnerCycleAdd"></div>
+                </div>
+
+                <div class="cycle-today-wrap" id="partnerCycleTodayWrap">
+                  <div class="cycle-today-head">
+                    <span id="lblPartnerTodayPick">Which day is TODAY?</span>
+                    <span class="tabular" id="partnerTodayDateTag"></span>
+                  </div>
+                  <div class="cycle-today-strip" id="partnerCycleTodayStrip"></div>
+                  <div class="alt-date-row">
+                    <label for="partnerStart" id="lblPartnerStart">Or Cycle Day 1 date</label>
+                    <input id="partnerStart" type="date" class="tabular" />
+                  </div>
+                </div>
+
+                <div class="cycle-today-wrap" id="partnerWeekDaysWrap" style="display:none;">
+                  <div class="cycle-today-head">
+                    <span id="lblPartnerWeekDays">Working days of week</span>
+                  </div>
+                  <div class="week-chips" id="partnerWeekChips"></div>
+                </div>
+
+                <div class="time-grid" id="partnerTimeGrid"></div>
+              </div>
+            </div>
+
+            <!-- Partner Recovery (only shown if partner also has nights/24h!) -->
+            <div class="sheet-section" id="partnerSetupRecBox" style="display:none;">
+              <div class="recovery-head" style="margin-bottom:6px;">
+                <span id="lblSetupPartnerRec">Partner post-night sleep</span>
+                <span class="tabular" id="setupPartnerRecVal">8 h</span>
+              </div>
+              <div class="ios-seg" id="setupPartnerRecSeg" role="group">
+                <div class="ios-seg-thumb" id="setupPartnerRecThumb"></div>
+                <button type="button" data-rec="0">0 h</button>
+                <button type="button" data-rec="6">6 h</button>
+                <button type="button" data-rec="8" class="active">8 h</button>
+                <button type="button" data-rec="10">10 h</button>
+              </div>
+            </div>
+
+            <!-- Live 7-Day Preview for Partner -->
+            <div class="preview-7-box">
+              <div class="preview-7-label" id="lblPartnerPreview7">Preview: partner's next 7 days</div>
+              <div class="preview-7-grid" id="partnerPreview7"></div>
+            </div>
           </div>
         </div>
 
-        <button class="primary-btn" data-close-sheet type="button" id="btnSetupDone">Done</button>
+        <div class="sheet-fixed-foot" id="setupFooter">
+          <button class="secondary-btn" id="btnSetupSecondary" type="button">Done</button>
+          <button class="primary-btn" id="btnSetupPrimary" type="button">Next: Partner ›</button>
+        </div>
       </div>
 
       <!-- Sheet 3: Pro Early Access Waitlist -->

@@ -4,6 +4,8 @@ import {
   parseDateISO,
   addDays,
   getShiftForDate,
+  getCycleIndexForDate,
+  startDateForCycleIndex,
   getFreeIntervalsForDay,
   evaluateCoupleDay,
   encodeStateToHash,
@@ -153,6 +155,41 @@ test('Custom shift hours (e.g. US nurse 19:00–07:00 + 8h recovery) wakes at 15
   const ics = generateICS({ me, partner, fromDate: parseDateISO('2026-12-25'), numDays: 2, mode: 'shifts', lang: 'en' });
   assert.ok(ics.includes('DTSTART:20261225T190000'));
   assert.ok(ics.includes('DTEND:20261226T070000'));
+});
+
+test('Cycle-day-today picker, 30-min shift times (19:30–07:30), and custom weekly workDays work accurately', () => {
+  const today = parseDateISO('2026-12-23');
+  const start = startDateForCycleIndex(4, today); // Day 5 of 2/2 D/N = first Night shift!
+  const me = {
+    name: 'Макс',
+    preset: 'two_two_dn',
+    startDate: start,
+    recoveryHours: 8,
+    hours: { nightStart: 19.5, nightEnd: 7.5 }
+  };
+  assert.equal(getCycleIndexForDate(me, today), 4);
+  assert.equal(getShiftForDate(me, today), 'night');
+
+  // Partner works Tue–Sat (custom weekly workDays [1,2,3,4,5]) -> off Sun & Mon
+  const partner = {
+    name: 'Анна',
+    preset: 'office_5_2',
+    startDate: '2026-12-23',
+    workDays: [1, 2, 3, 4, 5],
+    hours: { officeStart: 8.5, officeEnd: 17.5 }
+  };
+  assert.equal(getShiftForDate(partner, parseDateISO('2026-12-26')), 'office'); // Sat = work
+  assert.equal(getShiftForDate(partner, parseDateISO('2026-12-28')), 'off');    // Mon = off
+
+  // 2026-12-24 (Thu) = Night shift (idx 5), 2026-12-25 (Fri) = Off after 07:30 night -> wakes at 15:30!
+  const friFree = getFreeIntervalsForDay(me, parseDateISO('2026-12-25'));
+  assert.equal(friFree.wakeHour, 15.5);
+
+  const hash = encodeStateToHash({ lang: 'ru', partnerPending: true, me, partner });
+  const dec = decodeStateFromHash('#s=' + hash);
+  assert.equal(dec.partnerPending, true);
+  assert.equal(dec.me.hours.nightEnd, 7.5);
+  assert.deepEqual(dec.partner.workDays, [1, 2, 3, 4, 5]);
 });
 
 test('RFC 5545 .ics export handles overnight DTEND (+1 day) and recovery shared windows cleanly', () => {
