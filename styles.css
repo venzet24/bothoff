@@ -11,9 +11,9 @@
   --surface-1: rgba(20, 27, 34, 0.80);
   --surface-2: rgba(34, 44, 54, 0.72);
   --surface-3: rgba(48, 60, 74, 0.74);
-  --glass-tint: rgba(16, 24, 30, 0.28);
+  --glass-tint: rgba(16, 24, 30, 0.26);
   --glass-glow: rgba(190, 242, 244, 0.44);
-  --glass-pill-tint: rgba(133, 206, 209, 0.17);
+  --glass-pill-tint: rgba(133, 206, 209, 0.16);
   --glass-rim-top: rgba(255, 255, 255, 0.52);
   --glass-rim-bot: rgba(255, 255, 255, 0.12);
   --glass-shadow: 0 16px 42px rgba(0, 0, 0, 0.58), 0 3px 10px rgba(0, 0, 0, 0.32);
@@ -82,9 +82,9 @@ html[data-theme="light"] {
   --surface-1: rgba(255, 255, 255, 0.90);
   --surface-2: rgba(232, 235, 232, 0.84);
   --surface-3: rgba(217, 222, 220, 0.86);
-  --glass-tint: rgba(255, 255, 255, 0.46);
+  --glass-tint: rgba(255, 255, 255, 0.44);
   --glass-glow: rgba(255, 255, 255, 0.94);
-  --glass-pill-tint: rgba(133, 206, 209, 0.30);
+  --glass-pill-tint: rgba(133, 206, 209, 0.28);
   --glass-rim-top: rgba(255, 255, 255, 0.98);
   --glass-rim-bot: rgba(15, 23, 42, 0.09);
   --glass-shadow: 0 12px 34px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.07);
@@ -430,11 +430,14 @@ html[data-theme="light"] .pro-icon-wrap .icon-dark { opacity: 0; }
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  overflow: hidden;
-  backdrop-filter: url(#lg-pill) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
   isolation: isolate;
   pointer-events: none;
+}
+
+html.lg-svg-ok .icon-pill::after {
+  backdrop-filter: url(#lg-pill) saturate(160%);
 }
 
 .icon-pill > * {
@@ -489,11 +492,14 @@ html[data-theme="light"] .pro-icon-wrap .icon-dark { opacity: 0; }
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  overflow: hidden;
-  backdrop-filter: url(#lg-circle) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
   isolation: isolate;
   pointer-events: none;
+}
+
+html.lg-svg-ok .icon-circle::after {
+  backdrop-filter: url(#lg-circle) saturate(160%);
 }
 
 .icon-circle > * {
@@ -1343,11 +1349,14 @@ html[data-theme="light"] .pro-icon-wrap .icon-dark { opacity: 0; }
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  overflow: hidden;
-  backdrop-filter: url(#lg-tabbar);
-  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  backdrop-filter: blur(18px) saturate(200%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
   isolation: isolate;
   pointer-events: none;
+}
+
+html.lg-svg-ok .tab-bar::after {
+  backdrop-filter: url(#lg-tabbar);
 }
 
 .tab-bar::before {
@@ -1388,6 +1397,14 @@ html[data-theme="light"] .pro-icon-wrap .icon-dark { opacity: 0; }
 
 .tab-lens.scrubbing {
   transition: transform 35ms linear;
+}
+
+.tab-lens.scrubbing::before {
+  background: rgba(133, 206, 209, 0.24);
+  box-shadow:
+    inset 0 0 18px -3px rgba(255, 255, 255, 0.78),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    0 6px 18px rgba(0, 0, 0, 0.22);
 }
 
 .tab-btn {
@@ -1516,10 +1533,14 @@ button:focus:not(:focus-visible) {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  backdrop-filter: url(#lg-sheet) blur(14px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(200%);
   -webkit-backdrop-filter: blur(28px) saturate(200%);
   isolation: isolate;
   pointer-events: none;
+}
+
+html.lg-svg-ok .sheet::after {
+  backdrop-filter: url(#lg-sheet) blur(14px) saturate(190%);
 }
 
 .sheet > * {
@@ -1979,8 +2000,8 @@ button:focus:not(:focus-visible) {
 }
 
 .onb-lang-btn::after {
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(185%) !important;
 }
 
 .onb-bar {
@@ -2142,10 +2163,14 @@ button:focus:not(:focus-visible) {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  backdrop-filter: url(#lg-onb-hero);
+  backdrop-filter: blur(18px) saturate(200%);
   -webkit-backdrop-filter: blur(18px) saturate(200%);
   isolation: isolate;
   pointer-events: none;
+}
+
+html.lg-svg-ok .onb-hero-glass::after {
+  backdrop-filter: url(#lg-onb-hero);
 }
 
 .onb-hero-glass > * {
@@ -2589,10 +2614,14 @@ button:focus:not(:focus-visible) {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  backdrop-filter: url(#lg-toast);
-  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  backdrop-filter: blur(18px) saturate(200%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
   isolation: isolate;
   pointer-events: none;
+}
+
+html.lg-svg-ok .toast::after {
+  backdrop-filter: url(#lg-toast);
 }
 
 .toast > span {

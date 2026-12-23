@@ -1116,30 +1116,66 @@ const LiquidGlassEngine = (() => {
     `;
   }
 
-  function rebuildAll() {
+  const supportsBackdropSvg = (() => {
+    try {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS) return false; // All iOS browsers use WebKit (no SVG url() in backdrop-filter)
+      const isChromium = Boolean(window.chrome) || /Chrome|Edg|OPR/i.test(ua);
+      const isSafariOnly = /Safari/i.test(ua) && !/Chrome|Edg|OPR|Android/i.test(ua);
+      const isFirefox = /Firefox/i.test(ua);
+      return isChromium && !isSafariOnly && !isFirefox;
+    } catch { return false; }
+  })();
+  if (supportsBackdropSvg) document.documentElement.classList.add('lg-svg-ok');
+
+  let cachedPillW = 92;
+  let cachedPillH = 36;
+  let cachedHeroW = 354;
+  let cachedHeroH = 138;
+  let cachedSheetW = 370;
+  let cachedSheetH = 260;
+  let cachedToastW = 280;
+  let cachedToastH = 40;
+
+  function rebuildAll(opts = {}) {
+    if (!supportsBackdropSvg) return;
     const defs = $('lg-svg-defs');
     if (!defs) return;
     const bar = $('liquidTabBar');
     const pill = $('togglePartnerOverlay');
-    const sheet = $('editSheet');
+    const activeSheet = opts.sheetEl || (openSheetId ? $(openSheetId) : $('editSheet'));
     const onbHero = $('onbHeroGlass');
+    const toast = $('toast');
     const isLight = state.theme === 'light';
 
     const barW = Math.max(240, Math.ceil(bar?.offsetWidth || 360));
     const barH = Math.max(52, Math.ceil(bar?.offsetHeight || 64));
-    const pillW = Math.max(64, Math.ceil(pill?.offsetWidth || 92));
-    const pillH = Math.max(30, Math.ceil(pill?.offsetHeight || 36));
-    const sheetW = Math.max(260, Math.ceil(sheet?.offsetWidth || 370));
-    const onbHeroW = Math.max(260, Math.ceil(onbHero?.offsetWidth || sheetW - 14));
-    const onbHeroH = Math.max(120, Math.ceil(onbHero?.offsetHeight || 136));
+
+    if (pill && pill.offsetWidth > 0) {
+      cachedPillW = Math.max(64, Math.ceil(pill.offsetWidth));
+      cachedPillH = Math.max(30, Math.ceil(pill.offsetHeight));
+    }
+    if (activeSheet && activeSheet.offsetWidth > 0) {
+      cachedSheetW = Math.max(260, Math.ceil(activeSheet.offsetWidth));
+      cachedSheetH = Math.max(180, Math.ceil(activeSheet.offsetHeight || 260));
+    }
+    if (onbHero && onbHero.offsetWidth > 0) {
+      cachedHeroW = Math.max(260, Math.ceil(onbHero.offsetWidth));
+      cachedHeroH = Math.max(120, Math.ceil(onbHero.offsetHeight || 138));
+    }
+    if (toast && toast.offsetWidth > 0) {
+      cachedToastW = Math.max(160, Math.ceil(toast.offsetWidth));
+      cachedToastH = Math.max(34, Math.ceil(toast.offsetHeight || 40));
+    }
 
     defs.innerHTML = [
       buildFilterMarkup({ id: 'lg-tabbar', w: barW, h: barH, radius: Math.floor(barH / 2), bezel: 24, thickness: 36, ior: 2.1, blur: isLight ? 2.2 : 1.4, chroma: 0.08, specOpacity: isLight ? 0.78 : 0.58, specSat: 4.5 }),
-      buildFilterMarkup({ id: 'lg-pill', w: pillW, h: pillH, radius: Math.floor(pillH / 2), bezel: 11, thickness: 18, ior: 1.75, blur: 1.0, chroma: 0.05, specOpacity: isLight ? 0.7 : 0.5, specSat: 3.4 }),
+      buildFilterMarkup({ id: 'lg-pill', w: cachedPillW, h: cachedPillH, radius: Math.floor(cachedPillH / 2), bezel: 11, thickness: 18, ior: 1.75, blur: 1.0, chroma: 0.05, specOpacity: isLight ? 0.7 : 0.5, specSat: 3.4 }),
       buildFilterMarkup({ id: 'lg-circle', w: 36, h: 36, radius: 18, bezel: 10, thickness: 18, ior: 1.8, blur: 0.9, chroma: 0.05, specOpacity: isLight ? 0.7 : 0.5, specSat: 3.4 }),
-      buildFilterMarkup({ id: 'lg-sheet', w: sheetW, h: 320, radius: 34, bezel: 24, thickness: 28, ior: 1.7, blur: 2.2, chroma: 0.05, specOpacity: isLight ? 0.65 : 0.45, specSat: 3.0 }),
-      buildFilterMarkup({ id: 'lg-onb-hero', w: onbHeroW, h: onbHeroH, radius: 26, bezel: 20, thickness: 26, ior: 1.85, blur: 1.6, chroma: 0.05, specOpacity: isLight ? 0.65 : 0.55, specSat: 3.4 }),
-      buildFilterMarkup({ id: 'lg-toast', w: 260, h: 40, radius: 20, bezel: 13, thickness: 20, ior: 1.85, blur: 1.2, chroma: 0.06, specOpacity: isLight ? 0.75 : 0.55, specSat: 3.6 })
+      buildFilterMarkup({ id: 'lg-sheet', w: cachedSheetW, h: cachedSheetH, radius: 34, bezel: 24, thickness: 28, ior: 1.7, blur: 2.2, chroma: 0.05, specOpacity: isLight ? 0.65 : 0.45, specSat: 3.0 }),
+      buildFilterMarkup({ id: 'lg-onb-hero', w: cachedHeroW, h: cachedHeroH, radius: 26, bezel: 20, thickness: 26, ior: 1.85, blur: 1.6, chroma: 0.05, specOpacity: isLight ? 0.65 : 0.55, specSat: 3.4 }),
+      buildFilterMarkup({ id: 'lg-toast', w: cachedToastW, h: cachedToastH, radius: Math.floor(cachedToastH / 2), bezel: 10, thickness: 16, ior: 1.65, blur: 1.6, chroma: 0.04, specOpacity: isLight ? 0.55 : 0.45, specSat: 3.0 })
     ].join('');
   }
 
@@ -1152,6 +1188,7 @@ const LiquidGlassEngine = (() => {
 let toastTimer = null;
 function showToast(msg) {
   $('toastText').textContent = msg;
+  LiquidGlassEngine.rebuildAll();
   $('toast').classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2500);
@@ -1232,6 +1269,7 @@ function setActiveTab(tabName, animateDir = true) {
 
   $('tabLens').style.transform = `translateX(${nextIdx * 100}%)`;
   $('appBody').scrollTop = 0;
+  if (tabName === 'calendar') requestAnimationFrame(() => LiquidGlassEngine.rebuildAll());
 
   if (changed && animateDir) {
     const viewEl = $(`view-${tabName}`);
@@ -1309,6 +1347,7 @@ function openSheet(id) {
   const sh = $(id);
   sh.classList.add('open');
   sh.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => LiquidGlassEngine.rebuildAll({ sheetEl: sh }));
 }
 
 function openSettings(initialTab = 'me') {
