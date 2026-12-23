@@ -20,15 +20,15 @@ export const PRESETS = {
     id: 'pitman_night',
     kind: 'cycle',
     cycle: ['night','night','off','off','night','night','night','off','off','night','night','off','off','off'],
-    label: { en: 'Pitman 2-2-3 (12h Night)', ru: 'Pitman 2-2-3 (ночные 12ч)' },
-    short: { en: 'Pitman 12h N', ru: 'Pitman 12ч Н' }
+    label: { en: 'Pitman 2-2-3 (12h Night)', ru: 'Pitman 2-2-3 (ночные 12 ч)' },
+    short: { en: 'Pitman 12h N', ru: 'Pitman 12 ч Н' }
   },
   pitman_day: {
     id: 'pitman_day',
     kind: 'cycle',
     cycle: ['day','day','off','off','day','day','day','off','off','day','day','off','off','off'],
-    label: { en: 'Pitman 2-2-3 (12h Day)', ru: 'Pitman 2-2-3 (дневные 12ч)' },
-    short: { en: 'Pitman 12h D', ru: 'Pitman 12ч Д' }
+    label: { en: 'Pitman 2-2-3 (12h Day)', ru: 'Pitman 2-2-3 (дневные 12 ч)' },
+    short: { en: 'Pitman 12h D', ru: 'Pitman 12 ч Д' }
   },
   four_on_four_off: {
     id: 'four_on_four_off',
@@ -48,7 +48,7 @@ export const PRESETS = {
     id: 'two_two_day',
     kind: 'cycle',
     cycle: ['day','day','off','off'],
-    label: { en: '2/2 Day Shifts (12h)', ru: '2/2 дневные (12ч)' },
+    label: { en: '2/2 Day Shifts (12h)', ru: '2/2 дневные (12 ч)' },
     short: { en: '2/2 Day', ru: '2/2 День' }
   },
   three_three_dn: {
@@ -84,8 +84,8 @@ export const PRESETS = {
     id: 'custom',
     kind: 'cycle',
     cycle: ['day','night','off','off'],
-    label: { en: 'Custom Cycle…', ru: 'Свой цикл…' },
-    short: { en: 'Custom', ru: 'Свой цикл' }
+    label: { en: 'Custom Schedule…', ru: 'Свой график…' },
+    short: { en: 'Custom', ru: 'Свой график' }
   }
 };
 

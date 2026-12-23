@@ -52,7 +52,10 @@
                 <img class="icon-light" src="assets/icon-light.png" alt="BothOff" />
                 <img class="icon-dark" src="assets/icon-dark.png" alt="BothOff" />
               </div>
-              <h1 class="screen-title" id="titleCalendar">Shifts</h1>
+              <div class="brand-stack">
+                <h1 class="brand-name">BothOff</h1>
+                <span class="brand-sub" id="titleCalendar">Shift calendar</span>
+              </div>
             </div>
             <div class="header-actions">
               <button class="icon-pill active" id="togglePartnerOverlay" type="button">
@@ -232,12 +235,12 @@
                 <!-- Visual "Which day of cycle is TODAY?" picker for cycle presets -->
                 <div class="cycle-today-wrap" id="meCycleTodayWrap">
                   <div class="cycle-today-head">
-                    <span id="lblMeTodayPick">Which cycle day is TODAY?</span>
+                    <span id="lblMeTodayPick">Which shift is today?</span>
                     <span class="tabular" id="meTodayDateTag"></span>
                   </div>
                   <div class="cycle-today-strip" id="meCycleTodayStrip"></div>
                   <div class="alt-date-row">
-                    <label for="meStart" id="lblMeStart">Or Cycle Day 1 date</label>
+                    <label for="meStart" id="lblMeStart">Schedule start date</label>
                     <input id="meStart" type="date" class="tabular" />
                   </div>
                 </div>
@@ -311,12 +314,12 @@
 
                 <div class="cycle-today-wrap" id="partnerCycleTodayWrap">
                   <div class="cycle-today-head">
-                    <span id="lblPartnerTodayPick">Which cycle day is TODAY?</span>
+                    <span id="lblPartnerTodayPick">Which shift is today?</span>
                     <span class="tabular" id="partnerTodayDateTag"></span>
                   </div>
                   <div class="cycle-today-strip" id="partnerCycleTodayStrip"></div>
                   <div class="alt-date-row">
-                    <label for="partnerStart" id="lblPartnerStart">Or Cycle Day 1 date</label>
+                    <label for="partnerStart" id="lblPartnerStart">Schedule start date</label>
                     <input id="partnerStart" type="date" class="tabular" />
                   </div>
                 </div>
@@ -392,6 +395,13 @@
           <!-- Group 3: Quick Setup & Privacy -->
           <div class="settings-group-label" id="lblGroupApp">App</div>
           <button class="secondary-btn" id="btnReplayOnb" type="button">Replay quick setup</button>
+          <div class="settings-brand-foot">
+            <div class="app-logo-mini small" aria-hidden="true">
+              <img class="icon-light" src="assets/icon-light.png" alt="BothOff" />
+              <img class="icon-dark" src="assets/icon-dark.png" alt="BothOff" />
+            </div>
+            <strong>BothOff</strong>
+          </div>
           <p class="privacy-foot" id="lblPrivacyFoot">Private — schedules stay in your browser &amp; share link.</p>
         </section>
       </div>
@@ -489,6 +499,16 @@
           <!-- Step 1: Welcome & Liquid Glass Preview -->
           <div class="onb-step active" id="onb-step-1">
             <div class="onb-scroll">
+              <div class="onb-brand-lockup">
+                <div class="onb-brand-icon" aria-hidden="true">
+                  <img class="icon-light" src="assets/icon-light.png" alt="BothOff" />
+                  <img class="icon-dark" src="assets/icon-dark.png" alt="BothOff" />
+                </div>
+                <div class="onb-brand-text">
+                  <strong>BothOff</strong>
+                  <span id="onbBrandTag">Schedules for two</span>
+                </div>
+              </div>
               <div class="onb-hero-glass" id="onbHeroGlass">
                 <div class="onb-hero-row">
                   <span class="onb-hero-pill aqua" id="onbHeroFree"></span>

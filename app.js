@@ -27,7 +27,8 @@ const STORAGE_KEY = 'bothoff_mvp_state_v1';
 const I18N = {
   en: {
     pageTitle: 'BothOff — Real Shared Days Off for Shift-Work Couples',
-    titleCalendar: 'Shifts',
+    titleCalendar: 'Shift calendar',
+    onbBrandTag: 'Schedules for two',
     titleCouple: 'Shared Days',
     titleSync: 'Export & App',
     titleSettings: 'Settings',
@@ -97,22 +98,22 @@ const I18N = {
       'Free .ics export for Apple Calendar widgets'
     ],
     onb1Next: 'Set up in 20 seconds',
-    onb2Title: 'What’s your shift rotation?',
-    onb2Sub: 'Pick the pattern closest to your schedule.',
-    onb2Note: 'You can fine-tune exact shift hours anytime in Settings.',
-    onb2Next: 'Next: Today’s shift',
-    onb3Title: 'Which shift is TODAY?',
-    onb3Sub: (todayStr) => `Tap your cycle day for today (${todayStr}) — the whole calendar aligns automatically.`,
+    onb2Title: 'What’s your shift schedule?',
+    onb2Sub: 'Pick the pattern closest to\u00A0yours.',
+    onb2Note: 'Shift hours can always be edited in\u00A0Settings.',
+    onb2Next: 'Next: Today’s Shift',
+    onb3Title: 'Which shift is today?',
+    onb3Sub: (todayStr) => `Tap your shift for\u00A0${todayStr} —\u00A0the calendar aligns automatically.`,
     onb3WeekTitle: 'Which days do you work?',
-    onb3WeekSub: 'Tap your usual working days of the week.',
+    onb3WeekSub: 'Tap your usual working days of\u00A0the\u00A0week.',
     onb3PreviewLbl: 'Preview: your next 7 days',
     onb3Next: 'Next: Partner',
     onb4Title: 'And your partner’s schedule?',
-    onb4Sub: 'Pick their pattern — or send a link so they fill it in.',
+    onb4Sub: 'Pick their pattern —\u00A0or send a\u00A0link so\u00A0they fill it\u00A0in.',
     onb4SendTitle: 'Don’t know — I’ll send a link',
-    onb4SendSub: 'Partner enters their shifts on their phone',
+    onb4SendSub: 'Partner adds their shifts in 10 sec',
     onb4SendCardTitle: 'Your link is ready to share',
-    onb4SendCardSub: 'Partner taps it, picks their rotation in 10 seconds, and sees both schedules.',
+    onb4SendCardSub: 'Partner opens it, picks their shift pattern, and sees your shared days.',
     onb4Done: 'Open my calendar',
     onb4DoneCopy: 'Open & copy link for partner',
     onbAhaTitle: (n) => `${n} real shared windows in 30 days`,
@@ -134,12 +135,12 @@ const I18N = {
     setupPartner: 'Partner',
     name: 'Your name',
     partnerNameLabel: "Partner's name",
-    cycleDay1: 'Or Cycle Day 1 date',
-    todayPick: 'Which cycle day is TODAY?',
+    cycleDay1: 'Schedule start date',
+    todayPick: 'Which shift is today?',
     weekDaysLabel: 'Working days of week',
     preview7Me: 'Preview: your next 7 days',
     preview7Partner: "Preview: partner's next 7 days",
-    selfFillDesc: "Don't know your partner's exact shifts? Send your link — they'll enter theirs on their phone.",
+    selfFillDesc: "Don't know your partner's shifts? Send your link —\u00A0they'll enter theirs on\u00A0their phone.",
     selfFillBtn: 'Send link (partner fills theirs)',
     setupNextPartner: 'Next: Partner ›',
     setupShareBtn: 'Share link',
@@ -171,7 +172,8 @@ const I18N = {
   },
   ru: {
     pageTitle: 'BothOff — Реальные общие выходные для пар со сменным графиком',
-    titleCalendar: 'График',
+    titleCalendar: 'График смен',
+    onbBrandTag: 'График для двоих',
     titleCouple: 'Общие окна',
     titleSync: 'Экспорт',
     titleSettings: 'Настройки',
@@ -213,7 +215,7 @@ const I18N = {
     freeRecSub: (wake, w) => `Отсып до ${wake} · ${w}`,
     noWindows: 'За 45 дней совпадений нет. Включи «Вечера 5/2» или измени ротации.',
     icsCardTitle: 'Apple и Google Календарь (.ics)',
-    icsCardDesc: 'Бесплатный экспорт на 90 дней — на iPhone смены сразу появятся в Apple Calendar и виджетах.',
+    icsCardDesc: 'Бесплатный экспорт на\u00A090\u00A0дней — на\u00A0iPhone смены сразу появятся в\u00A0Apple Calendar и\u00A0виджетах.',
     downloadShared: 'Выгрузить общие окна (.ics)',
     downloadShifts: 'Выгрузить мои смены (.ics)',
     proTitle: 'BothOff iOS и Pro',
@@ -225,7 +227,7 @@ const I18N = {
       'Несколько графиков и учёт часов'
     ],
     proCta: 'Pro · $19.99/год (ранний доступ)',
-    privacyFoot: 'Без регистрации — графики хранятся в вашей ссылке.',
+    privacyFoot: 'Без регистрации — графики хранятся только в\u00A0браузере и\u00A0ссылке.',
     timeDayLabel: 'Дневная',
     timeNightLabel: 'Ночная',
     timeDutyLabel: 'Сутки (с / до)',
@@ -234,34 +236,34 @@ const I18N = {
     onb1HeroFree: 'Сб · Общий день',
     onb1HeroNight: 'Ночная · 20:00',
     onb1Title: 'Видно, когда вы реально свободны вдвоём',
-    onb1Sub: 'Накладываем твой график смен на 5/2 партнёра — с учётом отсыпа после ночной.',
+    onb1Sub: 'Совмещает твои смены с\u00A0графиком партнёра и\u00A0учитывает отсып после ночной.',
     onb1Bullets: [
-      'Само вычитает утро сна после ночной и суток',
-      '1 ссылка партнёру — iOS и Android, без логина',
-      'Бесплатный экспорт в Apple Календарь (.ics)'
+      'Само вычитает утро сна после ночной и\u00A0суток',
+      '1\u00A0ссылка партнёру — iOS и\u00A0Android, без логина',
+      'Бесплатный экспорт в\u00A0Apple Календарь (.ics)'
     ],
     onb1Next: 'Настроить за 20 секунд',
     onb2Title: 'Какой у тебя график смен?',
-    onb2Sub: 'Выбери подходящий шаблон — это 1 нажатие.',
-    onb2Note: 'Точные часы смен и свой цикл всегда можно подправить в Настройках.',
-    onb2Next: 'Дальше: какая смена сегодня',
-    onb3Title: 'Какой день цикла СЕГОДНЯ?',
-    onb3Sub: (todayStr) => `Отметь сегодняшнюю смену (${todayStr}) — весь календарь выстроится сам.`,
+    onb2Sub: 'Выбери подходящий вариант в\u00A0одно нажатие.',
+    onb2Note: 'Часы смен всегда можно изменить в\u00A0Настройках.',
+    onb2Next: 'Дальше: Смена сегодня',
+    onb3Title: 'Какая смена сегодня?',
+    onb3Sub: (todayStr) => `Отметь смену на\u00A0${todayStr}\u00A0— календарь выстроится сам.`,
     onb3WeekTitle: 'В какие дни ты работаешь?',
     onb3WeekSub: 'Отметь свои рабочие дни недели.',
     onb3PreviewLbl: 'Вот твои ближайшие 7 дней',
-    onb3Next: 'Дальше: партнёр',
+    onb3Next: 'Дальше: Партнёр',
     onb4Title: 'А как работает партнёр?',
-    onb4Sub: 'Выбери график или просто отправь свою ссылку — партнёр заполнит сам.',
+    onb4Sub: 'Выбери график или отправь партнёру ссылку\u00A0— он заполнит сам.',
     onb4SendTitle: 'Не знаю — скину ссылку партнёру',
-    onb4SendSub: 'Сам выставит свои смены на телефоне за 10 секунд',
+    onb4SendSub: 'Сам выставит смены за\u00A010\u00A0секунд',
     onb4SendCardTitle: 'Ссылка готова к отправке',
-    onb4SendCardSub: 'Партнёр откроет её, нажмёт свой график — и вы сразу увидите общие выходные.',
+    onb4SendCardSub: 'Партнёр откроет ссылку, выберет свой график\u00A0— и\u00A0увидите общие дни.',
     onb4Done: 'Открыть мой график',
     onb4DoneCopy: 'Открыть и скопировать ссылку',
     onbAhaTitle: (n) => `Найдено ${n} реальных окон за 30 дней`,
     onbAhaSub: (traps) => traps > 0
-      ? `Учли ${traps} ловушки с отсыпом после ночной`
+      ? `Учли ${traps} ловушки с\u00A0отсыпом после ночной`
       : 'Отсып после ночной учтён автоматически',
     groupSchedules: 'Графики смен',
     groupAppearance: 'Оформление и язык',
@@ -278,12 +280,12 @@ const I18N = {
     setupPartner: 'Партнёр',
     name: 'Как тебя зовут',
     partnerNameLabel: 'Имя партнёра',
-    cycleDay1: 'Или дата 1-го дня цикла',
-    todayPick: 'Какой день цикла СЕГОДНЯ?',
+    cycleDay1: 'Начало графика',
+    todayPick: 'Какая смена сегодня?',
     weekDaysLabel: 'Рабочие дни недели',
     preview7Me: 'Превью: твои ближайшие 7 дней',
     preview7Partner: 'Превью: 7 дней партнёра',
-    selfFillDesc: 'Не знаешь точный график партнёра? Отправь ссылку — он сам выставит свои смены на телефоне.',
+    selfFillDesc: 'Не\u00A0знаешь график партнёра? Отправь ссылку\u00A0— он сам выставит свои смены.',
     selfFillBtn: 'Отправить ссылку (заполнит сам)',
     setupNextPartner: 'Дальше: Партнёр ›',
     setupShareBtn: 'Поделиться',
@@ -658,6 +660,27 @@ function formatWindowStr(win, lang) {
   return `${formatHour(win[0], lang)}–${formatHour(win[1], lang)}`;
 }
 
+// Human shift-worker slot labels (e.g. "1-я День", "Отсып Вых", "2-й Вых") — never "cycle day"!
+function getShiftSlotLabel(cycle, idx, lang) {
+  const code = cycle[idx];
+  const prev = cycle[(idx - 1 + cycle.length) % cycle.length];
+  if (code === 'off' && (prev === 'night' || prev === 'duty24')) {
+    return lang === 'ru' ? 'Отсып' : 'Post-N';
+  }
+  let runPos = 1;
+  for (let i = idx - 1; i >= 0 && cycle[i] === code; i--) runPos += 1;
+  let runTotal = runPos;
+  for (let i = idx + 1; i < cycle.length && cycle[i] === code; i++) runTotal += 1;
+
+  if (lang === 'ru') {
+    if (code === 'duty24') return runTotal === 1 ? 'Сутки' : `${runPos}-е`;
+    if (code === 'day' || code === 'night') return `${runPos}-я`;
+    return `${runPos}-й`;
+  }
+  const ord = runPos === 1 ? '1st' : (runPos === 2 ? '2nd' : (runPos === 3 ? '3rd' : `${runPos}th`));
+  return ord;
+}
+
 function isMatchedCategory(cat) {
   return cat === 'full' || cat === 'after_recovery' || (state.includeEvenings && cat === 'evening');
 }
@@ -855,6 +878,7 @@ let onbPartnerMode = 'preset'; // 'preset' | 'send_link'
 function renderOnboarding() {
   const t = I18N[state.lang];
   $('onbLangBtn').textContent = state.lang === 'en' ? 'RU' : 'EN';
+  $('onbBrandTag').textContent = t.onbBrandTag;
   $('onbHeroFree').textContent = t.onb1HeroFree;
   $('onbHeroNight').textContent = t.onb1HeroNight;
 
@@ -949,7 +973,7 @@ function renderOnboarding() {
     const curIdx = getCycleIndexForDate(state.me, todayDate);
     $('onb3CycleGrid').innerHTML = cycle.map((code, idx) => `
       <button type="button" class="onb-cday-card ${idx === curIdx ? 'active' : ''}" data-onb-cidx="${idx}">
-        <span class="onb-cday-day tabular">${state.lang === 'ru' ? `День ${idx + 1}` : `Day ${idx + 1}`}</span>
+        <span class="onb-cday-day tabular">${escapeHtml(getShiftSlotLabel(cycle, idx, state.lang))}</span>
         <span class="shift-pill shift-${code}">${t.shiftsShort[code]}</span>
       </button>
     `).join('');
@@ -1483,8 +1507,8 @@ function renderSetupSheetInputs() {
       const curIdx = getCycleIndexForDate(person, todayDate);
       $(`${who}CycleTodayStrip`).innerHTML = cycle.map((code, idx) => `
         <button type="button" class="cday-btn ${idx === curIdx ? 'active' : ''}" data-cidx="${idx}">
-          <span class="cday-num tabular">${idx + 1}</span>
-          <span class="shift-pill shift-${code}">${t.shiftsPill[code]}</span>
+          <span class="cday-num tabular">${escapeHtml(getShiftSlotLabel(cycle, idx, lang))}</span>
+          <span class="shift-pill shift-${code}">${t.shiftsShort[code]}</span>
         </button>
       `).join('');
       $(`${who}CycleTodayStrip`).querySelectorAll('[data-cidx]').forEach((b) => {
