@@ -1,0 +1,22 @@
+{
+  "name": "BothOff — Real Shared Days Off",
+  "short_name": "BothOff",
+  "description": "Overlay rotating shifts with your partner's 9–5, automatically subtract post-night sleep recovery, and share a live link.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070B0E",
+  "theme_color": "#070B0E",
+  "icons": [
+    {
+      "src": "assets/icon-light.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
